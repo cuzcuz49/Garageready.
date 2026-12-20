@@ -1,0 +1,3 @@
+Installed isolated 918 Pay Garage Ready bridge; mode disabled by default.
+Product SHA256: 1b2fc6ddbe0465f6af40df1201d28d4c2ee505ff5a1fe186a1ab530a32a0570f
+PASS installed 918 Pay: actual workbook, storefront served, checkout disabled, unauthorized admin/download rejected, sandbox health unaffected.

@@ -1,0 +1,10 @@
+# Replace with an independently verified, owner-controlled HTTPS domain.
+pay.example.invalid {
+    @garage path /garage/*
+    handle @garage {
+        reverse_proxy 127.0.0.1:9180
+    }
+    handle {
+        respond "Not found" 404
+    }
+}

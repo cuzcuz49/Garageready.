@@ -1,0 +1,22 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> 918-pay@0.1.0 test
+> node --test tests/*.test.mjs
+
+▶ 918 Pay functional acceptance
+  ✔ health and static UI (14.695667ms)
+  ✔ admin authorization and session (17.356445ms)
+  ✔ customer, validation, invoice, bearer integration (8.38425ms)
+  ✔ public checkout explicit test confirmation and concurrent duplicate protection (14.431329ms)
+  ✔ full sandbox refund and replay protection (6.231197ms)
+  ✔ void, billing plans, CSV, audit, payout disabled (15.581271ms)
+  ✔ persistent records survive restart (128.153184ms)
+✔ 918 Pay functional acceptance (402.27303ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 554.827502

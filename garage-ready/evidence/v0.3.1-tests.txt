@@ -1,0 +1,61 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> 918-garage-ready@0.3.0 test
+> node build.mjs && node --test
+
+✔ disabled and live settings fail closed (1.810407ms)
+✔ unique order, fixed amount, no tips, private token hashed and unpaid denied (7.69436ms)
+✔ completed verified payment delivers only matching receipt; replay stays one order (3.858672ms)
+✔ reject amount (1.866832ms)
+✔ reject currency (1.46019ms)
+✔ reject location (1.369983ms)
+✔ reject order (1.340068ms)
+✔ reject incomplete (1.386729ms)
+✔ reject refund (2.030799ms)
+✔ reject pending refund (2.880678ms)
+✔ provider unavailable or product altered denies delivery (2.414036ms)
+✔ webhook raw signature, idempotent event, refund revokes paid state (3.382274ms)
+✔ live preflight checks supplied reference within authorized account, not fabricated (1.596174ms)
+✔ Square adapter uses official sandbox endpoint, no redirects, auth header (4.002429ms)
+✔ HTTP flow, origin check, signed event and ZIP entitlement (61.189212ms)
+✔ VIN format and check digit (1.780662ms)
+✔ unknown never passes (1.082771ms)
+✔ critical concern hold (0.353292ms)
+✔ complete all pass (0.309056ms)
+✔ recall and diagnostic holds (0.648146ms)
+✔ weighted risk arithmetic (0.212069ms)
+✔ repair ranges (0.543599ms)
+✔ offer bounded and missing data (0.233412ms)
+✔ code normalization (0.328195ms)
+✔ money validation (0.339892ms)
+✔ pinned real model configuration (1.515122ms)
+✔ dangerous faults routed to deterministic advice (0.966806ms)
+✔ reference answer includes source and does not invent diagnosis (1.692058ms)
+✔ vehicle context excludes VIN and personal data (1.208109ms)
+✔ model prompt bounds history and question (0.602928ms)
+✔ manifest works under GitHub project subdirectory (8.002443ms)
+✔ offline shell caches scoped URLs, handles only own assets and preserves other caches (7.859998ms)
+✔ landing page links to buyer toolkit (2.654358ms)
+✔ GitHub Pages lookup never calls nonexistent same-origin API (2.944905ms)
+✔ static assets and methods (82.544096ms)
+✔ VIN fixture mapped and URL restricted (13.026635ms)
+✔ recall fixture and empty response (6.208882ms)
+✔ upstream error fails closed (2.855721ms)
+✔ smart file round trip stable id and revision (17.737766ms)
+✔ tampering detected (3.008442ms)
+✔ canonical object order (3.358098ms)
+✔ invalid data rejected (0.841748ms)
+✔ direct VIN and recall mapped (5.704642ms)
+✔ proxy fallback and unknown failure (1.094028ms)
+✔ invalid VIN prevents network access (0.275915ms)
+✔ static route and validation (6.677257ms)
+✔ upstream VIN and recall mapping (3.236154ms)
+✔ upstream failure remains unknown (0.428766ms)
+ℹ tests 48
+ℹ suites 0
+ℹ pass 48
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 305.435437

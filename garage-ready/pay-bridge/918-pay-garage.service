@@ -1,0 +1,17 @@
+[Unit]
+Description=918 Pay Garage Ready bridge
+After=network-online.target
+[Service]
+User=garage-pay
+Group=garage-pay
+WorkingDirectory=/opt/918-pay-garage
+EnvironmentFile=/etc/918-pay-garage.env
+ExecStart=/usr/bin/node /opt/918-pay-garage/server.mjs
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/918-pay-garage
+[Install]
+WantedBy=multi-user.target

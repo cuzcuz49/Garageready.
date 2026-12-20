@@ -1,0 +1,23 @@
+✔ disabled and live settings fail closed (1.638528ms)
+✔ unique order, fixed amount, no tips, private token hashed and unpaid denied (5.021773ms)
+✔ completed verified payment delivers only matching receipt; replay stays one order (3.08723ms)
+✔ reject amount (1.172046ms)
+✔ reject currency (1.196372ms)
+✔ reject location (1.22154ms)
+✔ reject order (0.929591ms)
+✔ reject incomplete (1.292327ms)
+✔ reject refund (1.134419ms)
+✔ reject pending refund (2.474612ms)
+✔ provider unavailable or product altered denies delivery (1.857478ms)
+✔ webhook raw signature, idempotent event, refund revokes paid state (5.234234ms)
+✔ live preflight checks supplied reference within authorized account, not fabricated (1.086476ms)
+✔ Square adapter uses official sandbox endpoint, no redirects, auth header (7.703753ms)
+✔ HTTP flow, origin check, signed event and ZIP entitlement (57.90456ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 357.56213
