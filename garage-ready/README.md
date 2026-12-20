@@ -30,3 +30,11 @@ Repair ranges sum the user-entered low/high quotes. Opening offer = max(0, min(c
 ## Next acceptance step
 Run on the Lenovo and open on the S25 Ultra. Verify a known VIN, live model recalls, all controls, offline reload through HTTPS, and export. Then merge this package into a new branch in the existing repo, preserving its history.
 © 918 Technologies / Matthew Blake Ward. Proprietary. All rights reserved.
+
+## v0.2.0 upgrade
+- Public app direct NHTSA lookup uses official CORS-compatible endpoints; local proxy is fallback. Timestamp/transport displayed. Failed lookups remain unknown.
+- New Smart File format `918.garage-ready.smartfile.v1`: stable assessment ID, revision, canonical SHA-256 checksum, validated import/export. A checksum detects changes but is not a digital signature or encryption. Export before replacing an assessment. Secure HTTPS or localhost is required for Web Crypto.
+- Confirm repair estimates explicitly before offer generation. Editing repair items invalidates the confirmation. Identity edits with existing assessment evidence require confirmation and clear old vehicle-specific inputs.
+- Read-only text/JSON diagnostic code report extraction; no hardware connection claimed. Print or save the assessment via browser print.
+- Project-owned Smart Code catalog lives under `.918-smart-storage/` at the repository root. It records source IDs, content revisions, hashes and validation context.
+- Live site: https://garage-ready-918.nine1eight.chatgpt.site

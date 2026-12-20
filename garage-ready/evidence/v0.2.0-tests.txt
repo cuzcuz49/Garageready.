@@ -1,0 +1,36 @@
+
+> 918-garage-ready@0.2.0 test
+> node build.mjs && node --test
+
+✔ VIN format and check digit (1.200699ms)
+✔ unknown never passes (0.806786ms)
+✔ critical concern hold (0.230317ms)
+✔ complete all pass (0.229495ms)
+✔ recall and diagnostic holds (0.319231ms)
+✔ weighted risk arithmetic (0.130025ms)
+✔ repair ranges (0.425932ms)
+✔ offer bounded and missing data (0.202465ms)
+✔ code normalization (0.293923ms)
+✔ money validation (0.269246ms)
+✔ static assets and methods (34.548039ms)
+✔ VIN fixture mapped and URL restricted (10.28177ms)
+✔ recall fixture and empty response (5.531883ms)
+✔ upstream error fails closed (2.664464ms)
+✔ smart file round trip stable id and revision (8.778115ms)
+✔ tampering detected (1.942977ms)
+✔ canonical object order (0.596389ms)
+✔ invalid data rejected (0.337949ms)
+✔ direct VIN and recall mapped (3.446963ms)
+✔ proxy fallback and unknown failure (0.608607ms)
+✔ invalid VIN prevents network access (0.157467ms)
+✔ static route and validation (6.247372ms)
+✔ upstream VIN and recall mapping (2.374297ms)
+✔ upstream failure remains unknown (0.373242ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 220.963482

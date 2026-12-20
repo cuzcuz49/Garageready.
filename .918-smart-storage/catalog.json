@@ -1,0 +1,1054 @@
+{
+  "schema_version": "918.smart-storage.v0.1",
+  "mode": "local",
+  "generated_at": "2026-12-20T10:58:12.660+00:00",
+  "files": [
+    {
+      "id": "5a4a814f-9571-4ad2-afcc-0d03ae136e82",
+      "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
+      "path": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade/garage-ready/public/app.mjs",
+      "name": "app.mjs",
+      "sha256": "3be99954cda7c7c4c195c1dd2188315f1c5d341cc20bf5b5fd1a761e09f5b70f",
+      "size": 10407,
+      "kind": "code",
+      "text": "import {lookup} from './intelligence.mjs';\nimport {createSmartFile,importSmartFile} from './smartfile.mjs';\nimport {checklist,validVin,vinCheck,assessment,estimate,offer,parseCodes,money} from './engine.mjs';\nconst $=id=>document.getElementById(id), make=(tag,text)=>{let x=document.createElement(tag);if(text!==undefined)x.textContent=text;return x},key='garage-ready-v1',fields=['vin','year','make','model','miles','ask','recallState','codes','value','budget'];let state={fields:{},checks:{},repairs:[]};try{const s=JSON.parse(localStorage.getItem(key));if(s&&s.fields&&s.checks&&Array.isArray(s.repairs))state=s}catch{}\nconst usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});let notes='';let fileMeta={id:crypto.randomUUID?.()||String(Date.now()),revision:0};try{const m=JSON.parse(localStorage.getItem(key+'-meta'));if(m?.id&&Number.isSafeInteger(m.revision))fileMeta=m}catch{}\nfunction save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{$('feedback').textContent='Local storage unavailable. Export before leaving.'}}\nfunction update(){const f=state.fields,codes=parseCodes(f.codes||''),a=assessment(state.checks,f.recallState,codes);$('risk').textContent=a.risk===null?'—':a.risk+'/100';$('coverage').textContent=a.coverage+'%';$('status').textContent=a.status;$('holds').replaceChildren(...a.holds.map(v=>make('li',v)));$('codeList').replaceChildren(...codes.map(c=>make('p',c.code+' — '+c.description)));if(f.codes?.trim()&&!codes.length)$('codeList').textContent='No recognized code format; verify the reader output.';\nlet o=null,rep=null;try{rep=estimate(state.repairs);$('repairTotal').textContent='Entered repair range: '+usd(rep.low)+' – '+usd(rep.high)+(state.repairs.length?'':' (no estimates entered)');o=f.quoteConfirmed?offer(f.value,rep,f.budget):null}catch(e){$('repairTotal').textContent=e.message}\n$('offer').textContent=o?'Opening offer '+usd(o.opening)+'\\nConditional ceiling '+usd(o.ceiling)+(money(f.ask)!==null?'\\nAsking price '+usd(Number(f.ask)):'')+'\\n'+(a.holds.length?'Do not make an offer until critical concerns are investigated.':'Subject to inspection, comparable data and confirmed costs.'): 'Enter comparable value, budget and explicitly confirm your repair estimate range.';\nnotes=['Garage Ready — buyer notes',[f.year,f.make,f.model].filter(Boolean).join(' '),'Asking: '+(money(f.ask)===null?'unknown':usd(Number(f.ask))),a.status,'Inspection coverage: '+a.coverage+'%','Concern index: '+(a.risk??'unknown'),...a.holds,...checklist.filter(([id])=>state.checks[id]&&state.checks[id]!=='ok'&&state.checks[id]!=='unknown').map(([id,label])=>label+': '+state.checks[id]),...codes.map(c=>c.code+': '+c.description),rep?'Entered repairs: '+usd(rep.low)+'–'+usd(rep.high):'Repair estimates incomplete',o?'Conditional opening '+usd(o.opening)+'; ceiling '+usd(o.ceiling):'No offer calculated','Ask for independent inspection, title and service records.'].join('\\n');save();}\nfor(const id of fields){const el=$(id);if(state.fields[id]!==undefined)el.value=state.fields[id];el.addEventListener('input',()=>{const old=state.fields[id];if(['vin','year','make','model'].includes(id)&&old!==el.value&&(Object.values(state.checks).some(x=>x!=='unknown')||state.repairs.length||state.fields.quoteConfirmed||state.fields.codes)){if(!confirm('Changing vehicle identity clears current inspection and repair data. Export a smart file first if you need to keep it. Continue?')){el.value=old;return}state.checks={};state.repairs=[];state.fields.codes='';$('codes').value='';for(const k of ['ask','miles','value','budget']){state.fields[k]='';$(k).value=''}fileMeta={id:crypto.randomUUID?.()||String(Date.now()),revision:0};try{localStorage.setItem(key+'-meta',JSON.stringify(fileMeta))}catch{}state.fields.quoteConfirmed=false;$('quoteConfirmed').checked=false;for(const [k] of checklist)$('check-'+k).value='unknown';renderRepairs()}state.fields[id]=el.value;if(['vin','year','make','model'].includes(id)){state.fields.recallState='unknown';$('recallState').value='unknown';$('recallList').replaceChildren();$('recallResult').textContent='Vehicle changed; recall lookup required.';if(id==='vin')$('vinResult').textContent='VIN changed; decode again.'}update()})}\nfor(const [id,label,w,critical] of checklist){const row=make('div');row.className='check';const l=make('label',label+(critical?' · critical':''));l.htmlFor='check-'+id;const s=make('select');s.id='check-'+id;for(const [val,txt] of [['unknown','Unknown'],['ok','Pass'],['concern','Concern'],['fail','Fail']]){const o=make('option',txt);o.value=val;s.append(o)}s.value=state.checks[id]||'unknown';s.onchange=()=>{state.checks[id]=s.value;update()};row.append(l,s);$('checks').append(row)}\nfunction renderRepairs(){$('repairs').replaceChildren();state.repairs.forEach((r,i)=>{const box=make('div');box.className='repair';for(const [k,title] of [['name','Repair / quote source'],['low','Low ($)'],['high','High ($)']]){const l=make('label',title), input=make('input');if(k!=='name'){input.type='number';input.min=0}input.value=r[k]??'';input.oninput=()=>{r[k]=input.value;state.fields.quoteConfirmed=false;$('quoteConfirmed').checked=false;update()};l.append(input);box.append(l)}const remove=make('button','Remove');remove.className='secondary';remove.onclick=()=>{state.repairs.splice(i,1);state.fields.quoteConfirmed=false;$('quoteConfirmed').checked=false;renderRepairs();update()};box.append(remove);$('repairs').append(box)})}\n$('addRepair').onclick=()=>{state.repairs.push({name:'',low:'',high:''});state.fields.quoteConfirmed=false;$('quoteConfirmed').checked=false;renderRepairs();update()};\n$('decode').onclick=async()=>{const v=$('vin').value.trim().toUpperCase();if(!validVin(v)){$('vinResult').textContent='Enter 17 valid VIN characters (no I, O, Q).';return}const b=$('decode');b.disabled=true;$('vinResult').textContent='Looking up VIN…';try{const d=await lookup('vin',{vin:v});if($('vin').value.trim().toUpperCase()!==v)throw Error('VIN changed; look up again.');for(const id of ['year','make','model']){$(id).value=d[id];state.fields[id]=d[id]}state.fields.recallState='unknown';$('recallState').value='unknown';$('recallList').replaceChildren();$('recallResult').textContent='Vehicle decoded; recall lookup required.';$('vinResult').textContent='NHTSA: '+[d.year,d.make,d.model,d.trim,d.engine].filter(Boolean).join(' ')+' | '+(vinCheck(v)?'Check digit matches.':'Check digit differs; verify VIN.')+(d.warning?' '+d.warning:'')+' | '+d.retrievedAt+' ('+d.transport+')';update()}catch(e){$('vinResult').textContent='Lookup unavailable: '+e.message+' Enter vehicle details manually.'}finally{b.disabled=false}};\n$('recalls').onclick=async()=>{const q=new URLSearchParams({make:$('make').value,model:$('model').value,year:$('year').value});const b=$('recalls');b.disabled=true;$('recallResult').textContent='Looking up campaigns…';$('recallList').replaceChildren();try{const d=await lookup('recalls',Object.fromEntries(q));if(['make','model','year'].some(k=>$(k).value!==q.get(k)))throw Error('Vehicle changed; look up again.');$('recallResult').textContent=d.results.length+' model-level campaigns returned. Verify exact VIN separately. '+d.retrievedAt+' ('+d.transport+')';for(const r of d.results){const item=make('details'),summary=make('summary',[r.id,r.component].filter(Boolean).join(' — '));item.append(summary,make('p',r.summary||'No summary provided'),make('p',r.remedy||'No remedy provided'));$('recallList').append(item)}}catch(e){$('recallResult').textContent='Unknown: '+e.message}finally{b.disabled=false}};\n$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(notes);$('feedback').textContent='Copied.'}catch{$('feedback').textContent='Clipboard unavailable. Export assessment instead.'}};\n$('export').onclick=()=>{const blob=new Blob([JSON.stringify({version:'0.2.0',exportedAt:new Date().toISOString(),...state,notes},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=make('a');a.href=url;a.download='garage-ready-assessment.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};\n$('reset').onclick=()=>{if(confirm('Clear this locally saved vehicle assessment?')){localStorage.removeItem(key);localStorage.removeItem(key+'-meta');location.reload()}};$('quoteConfirmed').checked=!!state.fields.quoteConfirmed;$('quoteConfirmed').onchange=()=>{state.fields.quoteConfirmed=$('quoteConfirmed').checked;update()};$('smartExport').onclick=async()=>{try{const doc=await createSmartFile(state,{id:fileMeta.id,revision:fileMeta.revision+1});fileMeta.revision=doc.revision;localStorage.setItem(key+'-meta',JSON.stringify(fileMeta));const url=URL.createObjectURL(new Blob([JSON.stringify(doc,null,2)],{type:'application/json'}));const a=make('a');a.href=url;a.download='garage-ready-r'+doc.revision+'.grsmart.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('smartStatus').textContent='Exported revision '+doc.revision+' · SHA-256 integrity checksum.'}catch(e){$('smartStatus').textContent=e.message}};$('smartImport').onchange=async()=>{try{const file=$('smartImport').files[0];if(!file)return;if(file.size>512000)throw Error('File exceeds 512 KB');const doc=await importSmartFile(await file.text());if(!confirm('Replace the current local assessment with verified-integrity revision '+doc.revision+'? Export current work first if needed.'))return;localStorage.setItem(key,JSON.stringify(doc.state));localStorage.setItem(key+'-meta',JSON.stringify({id:doc.id,revision:doc.revision}));location.reload()}catch(e){$('smartStatus').textContent=e.message}finally{$('smartImport').value=''}};$('print').onclick=()=>window.print();$('obdImport').onchange=async()=>{try{const f=$('obdImport').files[0];if(!f)return;if(f.size>128000)throw Error('Scan report exceeds 128 KB');const content=await f.text();const slots=content.toUpperCase().match(/\\b[PBCU][0-3][0-9A-F]{3}\\b/g)||[];if(!slots.length)throw Error('No recognizable diagnostic codes in scan report.');const codes=[...new Set(slots)].join(', ');$('codes').value=codes;state.fields.codes=codes;update();$('obdStatus').textContent='Imported '+slots.length+' code references. Confirm codes and status against original scan report.'}catch(e){$('obdStatus').textContent=e.message}finally{$('obdImport').value=''}};renderRepairs();update();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});\n",
+      "summary": "import {lookup} from './intelligence.mjs'; import {createSmartFile,importSmartFile} from './smartfile.mjs'; import {checklist,validVin,vinCheck,assessment,estimate,offer,parseCodes,money} from './engine.mjs'; const $=id=>document.getElement",
+      "tags": [
+        "captured-code",
+        "garage-ready",
+        "project-918-garage-ready",
+        "smart-code",
+        "smart-files",
+        "used-car"
+      ],
+      "status": "UNVERIFIED",
+      "revision": 2,
+      "missing": false,
+      "extraction": "text",
+      "extraction_note": "UTF-8 full text",
+      "created_at": "2026-12-20T10:56:18.396+00:00",
+      "updated_at": "2026-12-20T10:58:12.647+00:00"
+    },
+    {
+      "id": "3b0e23f2-3c5e-467f-a6a4-a8a7cd9813e0",
+      "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
+      "path": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade/garage-ready/build.mjs",
+      "name": "build.mjs",
+      "sha256": "6e50cb3ab45abe91c80846ee8fff0f62c3cf19f398f613f7797e352328308311",
+      "size": 718,
+      "kind": "code",
+      "text": "import {readFile,mkdir,writeFile} from 'node:fs/promises';\nconst types={html:'text/html; charset=utf-8',css:'text/css',mjs:'text/javascript',js:'text/javascript',webmanifest:'application/manifest+json',svg:'image/svg+xml'};\nconst assets={};\nfor(const f of ['index.html','style.css','app.mjs','engine.mjs','smartfile.mjs','intelligence.mjs','sw.js','manifest.webmanifest','icon.svg']){assets['/'+f]={content:await readFile('public/'+f,'utf8'),type:types[f.split('.').at(-1)]}}\nassets['/']=assets['/index.html'];\nawait mkdir('dist/server',{recursive:true});\nawait writeFile('dist/server/index.js',await readFile('worker.mjs','utf8')+'\\nconst assets='+JSON.stringify(assets)+';\\nexport default createWorker(assets);\\n');\n",
+      "summary": "import {readFile,mkdir,writeFile} from 'node:fs/promises'; const types={html:'text/html; charset=utf-8',css:'text/css',mjs:'text/javascript',js:'text/javascript',webmanifest:'application/manifest+json',svg:'image/svg+xml'}; const assets={};",
+      "tags": [
+        "captured-code",
+        "garage-ready",
+        "project-918-garage-ready",
+        "smart-code",
+        "smart-files",
+        "used-car"
+      ],
+      "status": "UNVERIFIED",
+      "revision": 1,
+      "missing": false,
+      "extraction": "text",
+      "extraction_note": "UTF-8 full text",
+      "created_at": "2026-12-20T10:58:12.647+00:00",
+      "updated_at": "2026-12-20T10:58:12.647+00:00"
+    },
+    {
+      "id": "4ac121c4-ae53-4bf0-a39a-23a91ab199ba",
+      "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
+      "path": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade/garage-ready/public/engine.mjs",
+      "name": "engine.mjs",
+      "sha256": "7ecf3cbc07eecfd30049aa415b68b79da8fa93cba818e7d7b69322af0bb45e20",
+      "size": 3131,
+      "kind": "code",
+      "text": "export const checklist=[\n ['title','Title, VIN and ownership match',5,true],['brakes','Brakes and ABS warning lights',5,true],['tires','Tires, tread and sidewalls',4,true],['steering','Steering and suspension',4,true],['structure','Structural rust or crash damage',5,true],['engine','Engine, leaks and warning lights',4,false],['transmission','Transmission and shifting',4,false],['cooling','Cooling system and temperature',4,false],['electrical','Lights, battery and accessories',2,false],['interior','Interior and controls',1,false],['history','Service history and mileage consistency',3,false],['mechanic','Independent pre-purchase inspection',5,false]];\nexport function validVin(v){return /^[A-HJ-NPR-Z0-9]{17}$/.test(String(v).trim().toUpperCase())}\nexport function vinCheck(v){v=String(v).trim().toUpperCase();if(!validVin(v))return false;const map={A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,J:1,K:2,L:3,M:4,N:5,P:7,R:9,S:2,T:3,U:4,V:5,W:6,X:7,Y:8,Z:9};const w=[8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2];const n=[...v].reduce((s,c,i)=>s+(map[c]??Number(c))*w[i],0)%11;return v[8]===(n===10?'X':String(n))}\nexport function assessment(states={},recall='unknown',codes=[]){let total=0,known=0,loss=0;const holds=[];for(const [id,label,w,critical] of checklist){total+=w;const s=states[id];if(['ok','concern','fail'].includes(s)){known+=w;loss+=w*({ok:0,concern:.5,fail:1}[s]);}if(critical&&['concern','fail'].includes(s))holds.push(label);}\nif(recall==='open')holds.push('Unresolved recall reported');if(codes.length)holds.push('Diagnostic codes require investigation');\nconst coverage=Math.round(100*known/total);const risk=known?Math.round(100*loss/known):null;const status=holds.length?'HOLD — investigate':coverage<100||recall!=='checked'?'INCOMPLETE — verify remaining items':risk>=30?'HIGH CONCERN':risk>0?'REVIEW CONCERNS':'NO CHECKLIST CONCERNS REPORTED';return {risk,coverage,holds,status};}\nexport function money(x){if(x===''||x===null||x===undefined)return null;let n=Number(x);return Number.isFinite(n)&&n>=0&&n<=1e9?n:null}\nexport function estimate(rows=[]){let low=0,high=0;for(const r of rows){const a=money(r.low),b=money(r.high);if(a===null||b===null||a>b)throw Error('Each repair needs a valid low and high amount.');low+=a;high+=b;}return {low,high}}\nexport function offer(value,repair,budget){const v=money(value),b=money(budget);if(v===null||b===null)return null;return {opening:Math.max(0,Math.min(v-repair.high,b-repair.high)),ceiling:Math.max(0,Math.min(v-repair.low,b-repair.low))}}\nconst dtcs={P0300:'Random/multiple cylinder misfire detected',P0420:'Catalyst system efficiency below threshold (bank 1)',P0171:'System too lean (bank 1)',P0455:'EVAP system large leak detected',P0101:'Mass/volume air flow circuit range/performance',P0128:'Coolant thermostat temperature below regulating temperature',P0700:'Transmission control system malfunction indicator request'};\nexport function parseCodes(raw){return [...new Set(String(raw).toUpperCase().split(/[\\s,;]+/).filter(s=>/^[PBCU][0-3][0-9A-F]{3}$/.test(s)))].map(code=>({code,description:dtcs[code]||'Look up manufacturer-specific definition; not diagnosed.'}))}\n",
+      "summary": "export const checklist=[ ['title','Title, VIN and ownership match',5,true],['brakes','Brakes and ABS warning lights',5,true],['tires','Tires, tread and sidewalls',4,true],['steering','Steering and suspension',4,true],['structure','Structura",
+      "tags": [
+        "captured-code",
+        "garage-ready",
+        "project-918-garage-ready",
+        "smart-code",
+        "smart-files",
+        "used-car"
+      ],
+      "status": "UNVERIFIED",
+      "revision": 2,
+      "missing": false,
+      "extraction": "text",
+      "extraction_note": "UTF-8 full text",
+      "created_at": "2026-12-20T10:56:18.396+00:00",
+      "updated_at": "2026-12-20T10:58:12.647+00:00"
+    },
+    {
+      "id": "3c42c6aa-f83e-4b04-a7fc-acb0813f715c",
+      "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
+      "path": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade/garage-ready/test/engine.test.mjs",
+      "name": "engine.test.mjs",
+      "sha256": "49114ce8cb0a77ba60f5870bdf54955c79dc62ff03ef6955a573cb68c479f9f5",
+      "size": 1806,
+      "kind": "code",
+      "text": "import test from 'node:test';import assert from 'node:assert/strict';import {validVin,vinCheck,assessment,estimate,offer,parseCodes,checklist,money} from '../public/engine.mjs';\ntest('VIN format and check digit',()=>{assert(validVin('1M8GDM9AXKP042788'));assert(vinCheck('1M8GDM9AXKP042788'));assert(!vinCheck('1M8GDM9A1KP042788'));assert(!validVin('I'.repeat(17)))});\ntest('unknown never passes',()=>{assert.deepEqual(assessment(),{risk:null,coverage:0,holds:[],status:'INCOMPLETE — verify remaining items'})});\ntest('critical concern hold',()=>{const a=assessment({brakes:'concern'});assert.equal(a.risk,50);assert(a.holds.length);assert(a.coverage<100)});\ntest('complete all pass',()=>{const a=assessment(Object.fromEntries(checklist.map(([id])=>[id,'ok'])),'checked');assert.equal(a.risk,0);assert.equal(a.coverage,100);assert.equal(a.status,'NO CHECKLIST CONCERNS REPORTED')});\ntest('recall and diagnostic holds',()=>{assert.equal(assessment({},'open',parseCodes('P0300')).holds.length,2)});\ntest('weighted risk arithmetic',()=>{assert.equal(assessment({brakes:'fail',tires:'ok'}).risk,56)});\ntest('repair ranges',()=>{assert.deepEqual(estimate([{low:100,high:200},{low:50,high:80}]),{low:150,high:280});assert.throws(()=>estimate([{low:2,high:1}]));assert.throws(()=>estimate([{low:'',high:1}]))});\ntest('offer bounded and missing data',()=>{assert.deepEqual(offer(10000,{low:500,high:1000},9000),{opening:8000,ceiling:8500});assert.equal(offer('',{low:0,high:0},1000),null);assert.deepEqual(offer(10,{low:50,high:100},10),{opening:0,ceiling:0})});\ntest('code normalization',()=>{assert.deepEqual(parseCodes('p0300, P0300; U1234 nonsense').map(x=>x.code),['P0300','U1234'])});\ntest('money validation',()=>{assert.equal(money(-1),null);assert.equal(money(Infinity),null);assert.equal(money(0),0)});\n",
+      "summary": "import test from 'node:test';import assert from 'node:assert/strict';import {validVin,vinCheck,assessment,estimate,offer,parseCodes,checklist,money} from '../public/engine.mjs'; test('VIN format and check digit',()=>{assert(validVin('1M8GDM",
+      "tags": [
+        "captured-code",
+        "garage-ready",
+        "project-918-garage-ready",
+        "smart-code",
+        "smart-files",
+        "used-car"
+      ],
+      "status": "UNVERIFIED",
+      "revision": 1,
+      "missing": false,
+      "extraction": "text",
+      "extraction_note": "UTF-8 full text",
+      "created_at": "2026-12-20T10:56:18.396+00:00",
+      "updated_at": "2026-12-20T10:58:12.647+00:00"
+    },
+    {
+      "id": "631e9a2e-2ca1-442a-a948-d32fbe522398",
+      "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
+      "path": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade/garage-ready/public/icon.svg",
+      "name": "icon.svg",
+      "sha256": "ff7379da32e55adeccd9d1729d0748ca4151d51ece36b0cad526a3dbc04a45ab",
+      "size": 359,
+      "kind": "text",
+      "text": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" rx=\"104\" fill=\"#17322d\"/><path d=\"M104 224 150 139H362L408 224V350H367V319H145V350H104Z\" fill=\"#ceeb82\"/><path d=\"M160 215 185 166H327L352 215Z\" fill=\"#17322d\"/><circle cx=\"154\" cy=\"265\" r=\"21\" fill=\"#17322d\"/><circle cx=\"358\" cy=\"265\" r=\"21\" fill=\"#17322d\"/></svg>\n",
+      "summary": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" rx=\"104\" fill=\"#17322d\"/><path d=\"M104 224 150 139H362L408 224V350H367V319H145V350H104Z\" fill=\"#ceeb82\"/><path d=\"M160 215 185 166H327L352 215Z\" fi",
+      "tags": [
+        "captured-code",
+        "ceeb82",
+        "garage-ready",
+        "project-918-garage-ready",
+        "smart-code",
+        "smart-files",
+        "used-car"
+      ],
+      "status": "UNVERIFIED",
+      "revision": 1,
+      "missing": false,
+      "extraction": "text",
+      "extraction_note": "UTF-8 full text",
+      "created_at": "2026-12-20T10:56:18.396+00:00",
+      "updated_at": "2026-12-20T10:58:12.647+00:00"
+    },
+    {
+      "id": "fab5cde6-051a-4455-96cb-c4b50d3c7374",
+      "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
+      "path": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade/garage-ready/public/index.html",
+      "name": "index.html",
+      "sha256": "dfc1356b33a8ce30739e1f761d4b867a9bba970d1afb74942daba33821e5209d",
+      "size": 4974,
+      "kind": "code",
+      "text": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"theme-color\" content=\"#162c28\"><title>Garage Ready | 918 Technologies</title><link rel=\"stylesheet\" href=\"style.css\"><link rel=\"manifest\" href=\"manifest.webmanifest\"></head><body>\n<header><div class=\"brand\"><span class=\"logo\">GR</span><div>GARAGE READY<small>918 TECHNOLOGIES</small></div></div><span class=\"tag\">Buyer toolkit</span></header>\n<main><section class=\"intro\"><p class=\"eyebrow\">KNOW BEFORE YOU BUY</p><h1>Find the right car.<br>Avoid the wrong deal.</h1><p>Inspect, research and negotiate with your own evidence.</p></section>\n<section class=\"summary\" aria-live=\"polite\"><div><small>Reported concern index</small><strong id=\"risk\">—</strong></div><div><small>Inspection coverage</small><strong id=\"coverage\">0%</strong></div><p id=\"status\">Incomplete — inspect the vehicle</p><ul id=\"holds\"></ul></section>\n<nav aria-label=\"Assessment sections\"><a href=\"#vehicle\">Vehicle</a><a href=\"#inspection\">Inspect</a><a href=\"#costs\">Costs</a><a href=\"#deal\">Offer</a></nav>\n<section id=\"vehicle\"><h2>01 / Vehicle details</h2><label>VIN <input id=\"vin\" maxlength=\"17\" autocapitalize=\"characters\" placeholder=\"17-character VIN\"></label><button id=\"decode\">Decode with NHTSA</button><p class=\"note\" id=\"vinResult\" role=\"status\">VIN sent only when you request decoding.</p><div class=\"fields\"><label>Year<input id=\"year\" inputmode=\"numeric\" maxlength=\"4\"></label><label>Make<input id=\"make\"></label><label>Model<input id=\"model\"></label></div><div class=\"fields\"><label>Mileage<input id=\"miles\" type=\"number\" min=\"0\"></label><label>Asking price ($)<input id=\"ask\" type=\"number\" min=\"0\"></label></div><h3>Safety recalls</h3><button id=\"recalls\">Look up model recalls</button><p id=\"recallResult\" class=\"note\" role=\"status\">Not checked.</p><div id=\"recallList\"></div><p class=\"note\">Model campaigns do not establish VIN-specific recall status. <a href=\"https://www.nhtsa.gov/recalls\" target=\"_blank\" rel=\"noopener\">Verify your exact VIN with NHTSA</a>.</p><label>VIN-specific recall verification<select id=\"recallState\"><option value=\"unknown\">Not verified</option><option value=\"checked\">Checked: none unresolved reported</option><option value=\"open\">Unresolved recall reported</option></select></label></section>\n<section id=\"inspection\"><h2>02 / Inspection</h2><p>Record what you actually observe. Unknown items never count as passing.</p><div id=\"checks\"></div><h3>Optional OBD-II</h3><label>Paste codes from your own reader<textarea id=\"codes\" placeholder=\"P0300, P0420\"></textarea></label><label>Import scan report (text or JSON)<input id=\"obdImport\" type=\"file\" accept=\".txt,.json,text/plain,application/json\"></label><p class=\"note\" id=\"obdStatus\" role=\"status\">Read-only code extraction. No commands are sent to the vehicle.</p><div id=\"codeList\"></div><p class=\"note\">Manual code import only; direct Bluetooth hardware is experimental and not included. Codes are clues, not diagnoses.</p></section>\n<section id=\"costs\"><h2>03 / Repair estimates</h2><p>Enter written shop quotes or your own clearly labeled estimates. No live labor pricing is assumed.</p><div id=\"repairs\"></div><button class=\"secondary\" id=\"addRepair\">+ Add repair</button><p id=\"repairTotal\" role=\"status\"></p><label class=\"confirm\"><input id=\"quoteConfirmed\" type=\"checkbox\"> I reviewed the repair range (including zero only if supported by inspection).</label></section>\n<section id=\"deal\"><h2>04 / Negotiation</h2><div class=\"fields\"><label>Comparable fair value ($)<input id=\"value\" type=\"number\" min=\"0\"></label><label>Total vehicle + repair budget ($)<input id=\"budget\" type=\"number\" min=\"0\"></label></div><p class=\"note\">Use comparable local listings with matching trim, condition and mileage. Enter budget after setting aside taxes, title and fees.</p><div class=\"offer\" id=\"offer\">Enter comparable value and budget.</div><button id=\"print\" class=\"secondary\">Print / save PDF</button><button id=\"copy\" class=\"secondary\">Copy negotiation notes</button><button id=\"export\" class=\"secondary\">Export assessment JSON</button><p id=\"feedback\" role=\"status\"></p></section>\n<section id=\"smartfiles\"><h2>Smart Files</h2><p>Save a portable, revisioned assessment or restore a previous one. Files remain local unless you share them.</p><button id=\"smartExport\">Export smart file</button><label>Import smart file<input id=\"smartImport\" type=\"file\" accept=\".json,application/json\"></label><p id=\"smartStatus\" role=\"status\">SHA-256 detects accidental changes; it does not authenticate ownership or encrypt data.</p></section><footer><p>Local device storage · No account required · Not a mechanical inspection or purchase certification.</p><button id=\"reset\" class=\"secondary\">Clear local assessment</button><small>© 918 Technologies / Matthew Blake Ward. Proprietary. v0.2.0</small></footer></main><script type=\"module\" src=\"app.mjs\"></script></body></html>\n",
+      "summary": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"theme-color\" content=\"#162c28\"><title>Garage Ready | 918 Technologies</title><link rel=\"stylesheet\" hr",
+      "tags": [
+        "captured-code",
+        "costs",
+        "deal",
+        "garage-ready",
+        "inspection",
+        "project-918-garage-ready",
+        "smart-code",
+        "smart-files",
+        "used-car",
+        "vehicle"
+      ],
+      "status": "UNVERIFIED",
+      "revision": 2,
+      "missing": false,
+      "extraction": "text",
+      "extraction_note": "UTF-8 full text",
+      "created_at": "2026-12-20T10:56:18.396+00:00",
+      "updated_at": "2026-12-20T10:58:12.647+00:00"
+    },
+    {
+      "id": "8f28fff2-0948-48d3-bb91-c102872c4a61",
+      "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
+      "path": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade/index.html",
+      "name": "index.html",
+      "sha256": "92194be63b0fc003c593a3c6205132df5ee0d51a33715a0ef101a577ff9a4d69",
+      "size": 5387,
+      "kind": "code",
+      "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<meta name=\"description\" content=\"GarageReady Used-Car Buyer's Inspection Kit — a practical printable checklist to help you inspect a used vehicle before you buy.\">\n<title>GarageReady | Used-Car Buyer's Inspection Kit</title>\n<style>\n:root{--navy:#10243a;--blue:#1769aa;--light:#f3f7fb;--ink:#172536;--muted:#5b6b7b;--line:#dce5ee}\n*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.6;background:#fff}\nheader{background:linear-gradient(135deg,#10243a,#174e7a);color:white;padding:22px max(6vw,20px)}\nnav{max-width:1050px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:800;font-size:1.35rem;letter-spacing:.4px}.brand span{color:#8ecbff}\n.hero{max-width:1050px;margin:auto;padding:70px 20px 76px;color:white}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-weight:bold;color:#a8d8ff;font-size:.8rem}\nh1{font-size:clamp(2.3rem,6vw,4.4rem);line-height:1.05;margin:14px 0 18px;max-width:760px}.hero p{font-size:1.15rem;max-width:650px;color:#e4edf5}\n.btn{display:inline-block;background:#fff;color:#123c60;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:9px;margin:12px 10px 0 0}.btn.primary{background:#1682d4;color:#fff}.price{font-size:1.45rem;font-weight:800;margin-top:20px}\nmain{max-width:1050px;margin:auto;padding:50px 20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.card{border:1px solid var(--line);border-radius:14px;padding:22px;background:white}.card h3{margin-top:0;color:#123c60}.section-title{font-size:2rem;line-height:1.2;color:var(--navy);margin:0 0 14px}.muted{color:var(--muted)}.buy{background:var(--light);border:1px solid var(--line);border-radius:16px;padding:28px;margin-top:38px}.steps{padding-left:22px}.notice{font-size:.92rem;color:var(--muted)}footer{background:#0d1e30;color:#d9e5ef;padding:28px 20px;text-align:center}a{color:#1769aa}footer a{color:#9fd2ff}\n@media(max-width:600px){.hero{padding-top:48px;padding-bottom:54px}nav{align-items:flex-start;flex-direction:column}}\n</style>\n</head>\n<body>\n<header><nav><div class=\"brand\">GARAGE<span>READY</span></div><div>Practical tools for smarter car buying</div></nav>\n<section class=\"hero\"><div class=\"eyebrow\">Know what you're buying</div><h1>Shop smarter. Inspect with confidence.</h1><p>A printable used-car inspection workbook that helps you organize what to check, what to ask, and what to write down before you make a decision.</p><div class=\"price\">$9.99 — instant purchase request</div><a class=\"btn primary\" href=\"https://cash.app/$dcampbell49\">Buy with Cash App</a><a class=\"btn\" href=\"#inside\">See what's included</a></section></header>\n<main>\n<section id=\"inside\"><h2 class=\"section-title\">A simple checklist for a more informed decision</h2><p class=\"muted\">Bring the GarageReady kit with you when viewing a vehicle. Work through the sections, record concerns, and use the notes to decide whether to proceed or arrange an independent inspection.</p>\n<div class=\"grid\">\n<div class=\"card\"><h3>Exterior & body</h3><p>Document paint, panels, glass, lights, leaks, rust, and signs of previous damage.</p></div>\n<div class=\"card\"><h3>Tires, brakes & suspension</h3><p>Record tire condition, uneven wear, visible brake concerns, and ride or noise observations.</p></div>\n<div class=\"card\"><h3>Under the hood</h3><p>Organize checks for fluid condition, belts, hoses, battery, warning signs, and visible leaks.</p></div>\n<div class=\"card\"><h3>Interior & safety</h3><p>Check controls, warning lights, seat belts, HVAC, electronics, and basic safety equipment.</p></div>\n<div class=\"card\"><h3>Test-drive worksheet</h3><p>Note starting, steering, braking, shifting, vibration, noises, and dashboard warnings.</p></div>\n<div class=\"card\"><h3>Records & decision</h3><p>Track title/history questions, repair estimates, negotiation notes, and your final decision.</p></div>\n</div></section>\n<section class=\"buy\" id=\"buy\"><h2 class=\"section-title\">Get the GarageReady inspection kit</h2><p><strong>$9.99</strong> · Printable PDF workbook</p><ol class=\"steps\"><li>Tap the Cash App button below.</li><li>Pay <strong>$9.99</strong> to <strong>$dcampbell49</strong>.</li><li>Put <strong>GARAGEREADY</strong> and your email address in the payment note.</li><li>Your PDF will be emailed after the payment is manually verified.</li></ol><a class=\"btn primary\" href=\"https://cash.app/$dcampbell49\">Pay $9.99 with Cash App</a><p class=\"notice\">Delivery is currently handled manually after payment verification. Do not send payment credentials or passwords.</p></section>\n<section style=\"margin-top:38px\"><h2 class=\"section-title\">Important note</h2><p class=\"muted\">GarageReady is an educational checklist and record-keeping aid. It is not a mechanical certification, vehicle warranty, or substitute for a qualified independent pre-purchase inspection. Never work under a vehicle supported only by a jack. If a condition is unsafe or uncertain, stop and have a qualified professional inspect it.</p></section>\n</main>\n<footer><strong>GarageReady</strong><p>Make your next car purchase a more informed one.</p><p><a href=\"https://cash.app/$dcampbell49\">Cash App payment</a></p></footer>\n</body></html>",
+      "summary": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <meta name=\"description\" content=\"GarageReady Used-Car Buyer's Inspection Kit — a practical printable checkli",
+      "tags": [
+        "a8d8ff",
+        "captured-code",
+        "d9e5ef",
+        "dce5ee",
+        "e4edf5",
+        "f3f7fb",
+        "fff",
+        "garage-ready",
+        "inside",
+        "project-918-garage-ready",
+        "smart-code",
+        "smart-files",
+        "used-car"
+      ],
+      "status": "UNVERIFIED",
+      "revision": 1,
+      "missing": false,
+      "extraction": "text",
+      "extraction_note": "UTF-8 full text",
+      "created_at": "2026-12-20T10:56:18.396+00:00",
+      "updated_at": "2026-12-20T10:58:12.647+00:00"
+    },
+    {
+      "id": "beec5ba7-8bc4-44f8-be09-44da5bb9e818",
+      "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
+      "path": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade/garage-ready/public/intelligence.mjs",
+      "name": "intelligence.mjs",
+      "sha256": "fd49a5ddd8bc23bd684e0e1eec04e2179c992cdcd18ee4a642a080b138fe834f",
+      "size": 2258,
+      "kind": "code",
+      "text": "import {validVin} from './engine.mjs';\nexport const VIN_URL='https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/';\nexport const RECALL_URL='https://api.nhtsa.gov/recalls/recallsByVehicle';\nfunction vehicleParams(input){const make=String(input.make||'').trim(),model=String(input.model||'').trim(),year=String(input.year||'');if(!make||!model||make.length>80||model.length>80||!/^\\d{4}$/.test(year)||+year<1981||+year>2100)throw Error('Enter valid year, make and model.');return {make,model,year}}\nexport function normalizeVin(data){const x=data?.Results?.[0];if(!x?.Make||!x?.Model||!x?.ModelYear)throw Error('No complete VIN decode');return {make:x.Make,model:x.Model,year:x.ModelYear,trim:x.Trim||'',engine:x.EngineModel||'',warning:x.ErrorCode==='0'?'':x.ErrorText||'Verify VIN decode'};}\nexport function normalizeRecalls(data){if(!Array.isArray(data?.results))throw Error('Invalid recall response');return {results:data.results.map(x=>({id:x.NHTSACampaignNumber,component:x.Component,summary:x.Summary,remedy:x.Remedy}))}}\nexport async function lookup(type,input,fetcher=fetch,now=()=>new Date().toISOString()){\nlet direct,proxy,normalize;if(type==='vin'){const vin=String(input.vin||'').trim().toUpperCase();if(!validVin(vin))throw Error('Enter a valid 17-character VIN.');direct=VIN_URL+vin+'?format=json';proxy='/api/vin?'+new URLSearchParams({vin});normalize=normalizeVin;}\nelse if(type==='recalls'){const p=vehicleParams(input);direct=RECALL_URL+'?'+new URLSearchParams({make:p.make,model:p.model,modelYear:p.year});proxy='/api/recalls?'+new URLSearchParams(p);normalize=normalizeRecalls;}else throw Error('Unknown lookup type');\nconst request=async url=>{const r=await fetcher(url,{cache:'no-store',signal:AbortSignal.timeout(12000),credentials:'omit'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()};\ntry{return {...normalize(await request(direct)),source:direct,retrievedAt:now(),transport:'direct'};}catch{}\ntry{const d=await request(proxy);if(type==='vin'&&(!d.make||!d.model||!d.year)||type==='recalls'&&!Array.isArray(d.results))throw Error('Invalid response');return {...d,source:direct,retrievedAt:now(),transport:'proxy'};}catch{throw Error('Live NHTSA lookup unavailable. Verify manually; unknown does not mean clear.');}\n}\n",
+      "summary": "import {validVin} from './engine.mjs'; export const VIN_URL='https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/'; export const RECALL_URL='https://api.nhtsa.gov/recalls/recallsByVehicle'; function vehicleParams(input){const make=Strin",
+      "tags": [
+        "captured-code",
+        "garage-ready",
+        "project-918-garage-ready",
+        "smart-code",
+        "smart-files",
+        "used-car"
+      ],
+      "status": "UNVERIFIED",
+      "revision": 1,
+      "missing": false,
+      "extraction": "text",
+      "extraction_note": "UTF-8 full text",
+      "created_at": "2026-12-20T10:58:12.647+00:00",
+      "updated_at": "2026-12-20T10:58:12.647+00:00"
+    },
+    {
+      "id": "6bf4632e-11d5-4015-881a-3dc2f7088539",
+      "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
+      "path": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade/garage-ready/public/manifest.webmanifest",
+      "name": "manifest.webmanifest",
+      "sha256": "e29c866b2ad7df58cd70dde7e8204c161fd4ff4e0e8f12dbd734b7820af2edc9",
+      "size": 227,
+      "kind": "binary",
+      "text": "",
+      "summary": "No text extractor for this format",
+      "tags": [
+        "captured-code",
+        "garage-ready",
+        "project-918-garage-ready",
+        "smart-code",
+        "smart-files",
+        "used-car"
+      ],
+      "status": "UNVERIFIED",
+      "revision": 1,
+      "missing": false,
+      "extraction": "metadata_only",
+      "extraction_note": "No text extractor for this format",
+      "created_at": "2026-12-20T10:56:18.396+00:00",
+      "updated_at": "2026-12-20T10:58:12.647+00:00"
+    },
+    {
+      "id": "de545fc5-549e-4508-b64f-307245fdb929",
+      "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
+      "path": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade/garage-ready/package.json",
+      "name": "package.json",
+      "sha256": "3cea6b71052b147d210d899f39568b3ec67a9bc71d2b8e3dfe46a72ced5445fd",
+      "size": 205,
+      "kind": "text",
+      "text": "{\"name\":\"918-garage-ready\",\"version\":\"0.2.0\",\"private\":true,\"type\":\"module\",\"scripts\":{\"start\":\"node server.mjs\",\"test\":\"node build.mjs && node --test\",\"build\":\"node build.mjs\"},\"engines\":{\"node\":\">=20\"}}\n",
+      "summary": "{\"name\":\"918-garage-ready\",\"version\":\"0.2.0\",\"private\":true,\"type\":\"module\",\"scripts\":{\"start\":\"node server.mjs\",\"test\":\"node build.mjs && node --test\",\"build\":\"node build.mjs\"},\"engines\":{\"node\":\">=20\"}}",
+      "tags": [
+        "captured-code",
+        "garage-ready",
+        "project-918-garage-ready",
+        "smart-code",
+        "smart-files",
+        "used-car"
+      ],
+      "status": "UNVERIFIED",
+      "revision": 2,
+      "missing": false,
+      "extraction": "text",
+      "extraction_note": "UTF-8 full text",
+      "created_at": "2026-12-20T10:56:18.396+00:00",
+      "updated_at": "2026-12-20T10:58:12.647+00:00"
+    },
+    {
+      "id": "e96f27b6-2243-4bed-bcad-590a06643944",
+      "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
+      "path": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade/garage-ready/server.mjs",
+      "name": "server.mjs",
+      "sha256": "f70b1a206c3678d341dcb697f018b896780f3ac93898dd074a502087fea70e10",
+      "size": 3043,
+      "kind": "code",
+      "text": "import http from 'node:http';import {readFile} from 'node:fs/promises';import {fileURLToPath} from 'node:url';import {validVin} from './public/engine.mjs';\nconst files={'/':'index.html','/index.html':'index.html','/style.css':'style.css','/app.mjs':'app.mjs','/engine.mjs':'engine.mjs','/smartfile.mjs':'smartfile.mjs','/intelligence.mjs':'intelligence.mjs','/sw.js':'sw.js','/manifest.webmanifest':'manifest.webmanifest','/icon.svg':'icon.svg'};\nconst types={html:'text/html; charset=utf-8',css:'text/css',mjs:'text/javascript',js:'text/javascript',webmanifest:'application/manifest+json',svg:'image/svg+xml'};\nexport function createServer(fetcher=fetch){return http.createServer(async(req,res)=>{const json=(status,data)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data));};try{const u=new URL(req.url,'http://localhost');if(req.method!=='GET')return json(405,{error:'GET only'});\nif(u.pathname==='/api/vin'||u.pathname==='/api/recalls'){let upstream;if(u.pathname==='/api/vin'){const vin=(u.searchParams.get('vin')||'').toUpperCase();if(!validVin(vin))return json(400,{error:'Enter a 17-character VIN.'});upstream='https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/'+vin+'?format=json';}else{const make=u.searchParams.get('make'),model=u.searchParams.get('model'),year=u.searchParams.get('year');if(!make||!model||make.length>80||model.length>80||!/^\\d{4}$/.test(year||'')||+year<1981||+year>2100)return json(400,{error:'Enter valid year, make and model.'});upstream='https://api.nhtsa.gov/recalls/recallsByVehicle?'+new URLSearchParams({make,model,modelYear:year});}\ntry{const r=await fetcher(upstream,{signal:AbortSignal.timeout(10000),headers:{Accept:'application/json'},redirect:'error'});if(!r.ok)throw Error('Upstream HTTP '+r.status);const data=await r.json();if(u.pathname==='/api/vin'){const x=data.Results?.[0];if(!x||!x.Make||!x.Model||!x.ModelYear)throw Error('No complete vehicle match');return json(200,{make:x.Make,model:x.Model,year:x.ModelYear,trim:x.Trim,engine:x.EngineModel,warning:x.ErrorCode==='0'?'':x.ErrorText||'Verify VIN decode',source:upstream});}if(!Array.isArray(data.results))throw Error('Unexpected recall response');return json(200,{results:data.results.map(x=>({id:x.NHTSACampaignNumber,component:x.Component,summary:x.Summary,remedy:x.Remedy})),source:upstream});}catch(e){return json(502,{error:'NHTSA lookup unavailable or incomplete. Verify manually; no result is not a clean record.'});}}\nconst f=files[u.pathname];if(!f)return json(404,{error:'Not found'});const data=await readFile(new URL('./public/'+f,import.meta.url));res.writeHead(200,{'Content-Type':types[f.split('.').at(-1)],'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cache-Control':'no-cache'});res.end(data);\n}catch{return json(500,{error:'Request failed'});}})}\nif(process.argv[1]===fileURLToPath(import.meta.url))createServer().listen(Number(process.env.PORT||8080),process.env.HOST||'127.0.0.1',()=>console.log('Garage Ready listening'));\n",
+      "summary": "import http from 'node:http';import {readFile} from 'node:fs/promises';import {fileURLToPath} from 'node:url';import {validVin} from './public/engine.mjs'; const files={'/':'index.html','/index.html':'index.html','/style.css':'style.css','/",
+      "tags": [
+        "captured-code",
+        "garage-ready",
+        "project-918-garage-ready",
+        "smart-code",
+        "smart-files",
+        "used-car"
+      ],
+      "status": "UNVERIFIED",
+      "revision": 2,
+      "missing": false,
+      "extraction": "text",
+      "extraction_note": "UTF-8 full text",
+      "created_at": "2026-12-20T10:56:18.396+00:00",
+      "updated_at": "2026-12-20T10:58:12.647+00:00"
+    },
+    {
+      "id": "3bc1260e-e688-4d60-938b-4de62c8ab558",
+      "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
+      "path": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade/garage-ready/test/server.test.mjs",
+      "name": "server.test.mjs",
+      "sha256": "69665261dc2e70ea7610478698db1781192ef6b9a879dc946674a5cb399f3bc7",
+      "size": 1745,
+      "kind": "code",
+      "text": "import test from 'node:test';import assert from 'node:assert/strict';import {createServer} from '../server.mjs';\nasync function run(fetcher,fn){const s=createServer(fetcher);await new Promise(r=>s.listen(0,'127.0.0.1',r));try{await fn('http://127.0.0.1:'+s.address().port)}finally{await new Promise(r=>s.close(r))}}\ntest('static assets and methods',()=>run(()=>{},async u=>{for(const p of ['/','/style.css','/app.mjs','/engine.mjs','/sw.js','/manifest.webmanifest','/icon.svg'])assert.equal((await fetch(u+p)).status,200);assert.equal((await fetch(u+'/unknown')).status,404);assert.equal((await fetch(u+'/api/vin',{method:'POST'})).status,405)}));\ntest('VIN fixture mapped and URL restricted',()=>run(async url=>{assert.match(url,/^https:\\/\\/vpic\\.nhtsa\\.dot\\.gov\\/api\\/vehicles\\/DecodeVinValues\\/1M8GDM9AXKP042788\\?format=json$/);return Response.json({Results:[{Make:'TEST',Model:'Fixture',ModelYear:'1989',ErrorCode:'0'}]})},async u=>{let r=await fetch(u+'/api/vin?vin=1M8GDM9AXKP042788');assert.equal(r.status,200);assert.equal((await r.json()).make,'TEST');assert.equal((await fetch(u+'/api/vin?vin=X')).status,400)}));\ntest('recall fixture and empty response',()=>run(async url=>{assert.match(url,/^https:\\/\\/api\\.nhtsa\\.gov\\/recalls\\/recallsByVehicle\\?/);return Response.json({results:[]})},async u=>{let r=await fetch(u+'/api/recalls?make=Toyota&model=Camry&year=2018');assert.equal(r.status,200);assert.deepEqual((await r.json()).results,[]);assert.equal((await fetch(u+'/api/recalls?year=bad')).status,400)}));\ntest('upstream error fails closed',()=>run(async()=>{throw Error('offline')},async u=>{const r=await fetch(u+'/api/vin?vin=1M8GDM9AXKP042788');assert.equal(r.status,502);assert.match((await r.json()).error,/unavailable/)}));\n",
+      "summary": "import test from 'node:test';import assert from 'node:assert/strict';import {createServer} from '../server.mjs'; async function run(fetcher,fn){const s=createServer(fetcher);await new Promise(r=>s.listen(0,'127.0.0.1',r));try{await fn('http",
+      "tags": [
+        "captured-code",
+        "garage-ready",
+        "project-918-garage-ready",
+        "smart-code",
+        "smart-files",
+        "used-car"
+      ],
+      "status": "UNVERIFIED",
+      "revision": 1,
+      "missing": false,
+      "extraction": "text",
+      "extraction_note": "UTF-8 full text",
+      "created_at": "2026-12-20T10:56:18.396+00:00",
+      "updated_at": "2026-12-20T10:58:12.647+00:00"
+    },
+    {
+      "id": "71cc021c-ee3c-428c-8dbf-cf5f000a431b",
+      "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
+      "path": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade/garage-ready/public/smartfile.mjs",
+      "name": "smartfile.mjs",
+      "sha256": "1f0f10eb73660e77cd60fbffc7ebbf672ae2b13dd84c491fc496e2ef39fb874f",
+      "size": 3132,
+      "kind": "code",
+      "text": "import {checklist,validVin,money} from './engine.mjs';\nexport const SCHEMA='918.garage-ready.smartfile.v1';\nconst keys=['vin','year','make','model','miles','ask','recallState','codes','value','budget','quoteConfirmed'];\nconst states=new Set(['unknown','ok','concern','fail']);\nconst checkIds=new Set(checklist.map(x=>x[0]));\nconst plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);\nexport function canonical(x){if(Array.isArray(x))return '['+x.map(canonical).join(',')+']';if(plain(x))return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}';return JSON.stringify(x);}\nexport async function digest(x){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(canonical(x)));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}\nfunction str(x,n=200){if(typeof x!=='string'||x.length>n)throw Error('Invalid or oversized smart-file text');return x}\nexport function sanitizeState(s){if(!plain(s)||!plain(s.fields)||!plain(s.checks)||!Array.isArray(s.repairs)||s.repairs.length>100)throw Error('Invalid assessment structure');const fields={},checks={},repairs=[];for(const k of keys){if(s.fields[k]!==undefined){const v=s.fields[k];if(k==='quoteConfirmed'){if(typeof v!=='boolean')throw Error('Invalid repair confirmation');fields[k]=v}else{fields[k]=str(v,k==='codes'?4000:200);if(['miles','ask','value','budget'].includes(k)&&v!==''&&money(v)===null)throw Error('Invalid numeric field');if(k==='vin'&&v&&!validVin(v))throw Error('Invalid VIN');if(k==='recallState'&&!['unknown','checked','open'].includes(v))throw Error('Invalid recall status')}}}\nfor(const [k,v] of Object.entries(s.checks)){if(!checkIds.has(k)||!states.has(v))throw Error('Invalid inspection item');checks[k]=v}\nfor(const r of s.repairs){if(!plain(r))throw Error('Invalid repair record');const low=str(r.low??''),high=str(r.high??'');if(low!==''&&money(low)===null||high!==''&&money(high)===null)throw Error('Invalid repair amount');if(low!==''&&high!==''&&Number(low)>Number(high))throw Error('Invalid repair range');repairs.push({name:str(r.name??'',500),low,high})}\nreturn {fields,checks,repairs};}\nexport async function createSmartFile(state,{id=crypto.randomUUID(),revision=1,at=new Date().toISOString()}={}){if(!Number.isSafeInteger(revision)||revision<1)throw Error('Invalid revision');const payload=sanitizeState(state);const content={schema:SCHEMA,id:str(id,100),revision,exportedAt:str(at,100),assessment:payload};return {...content,sha256:await digest(content)}}\nexport async function importSmartFile(raw){if(typeof raw!=='string'||raw.length>512000)throw Error('Smart file exceeds 512 KB');let x;try{x=JSON.parse(raw)}catch{throw Error('Invalid JSON')};if(!plain(x)||x.schema!==SCHEMA||typeof x.sha256!=='string'||!/^[a-f0-9]{64}$/.test(x.sha256)||!Number.isSafeInteger(x.revision)||x.revision<1)throw Error('Unsupported or invalid smart file');const {sha256,...content}=x;if(await digest(content)!==sha256)throw Error('Integrity check failed');const state=sanitizeState(x.assessment);return {id:str(x.id,100),revision:x.revision,state,exportedAt:str(x.exportedAt,100)}}\n",
+      "summary": "import {checklist,validVin,money} from './engine.mjs'; export const SCHEMA='918.garage-ready.smartfile.v1'; const keys=['vin','year','make','model','miles','ask','recallState','codes','value','budget','quoteConfirmed']; const states=new Set",
+      "tags": [
+        "captured-code",
+        "garage-ready",
+        "project-918-garage-ready",
+        "smart-code",
+        "smart-files",
+        "used-car"
+      ],
+      "status": "UNVERIFIED",
+      "revision": 1,
+      "missing": false,
+      "extraction": "text",
+      "extraction_note": "UTF-8 full text",
+      "created_at": "2026-12-20T10:58:12.647+00:00",
+      "updated_at": "2026-12-20T10:58:12.647+00:00"
+    },
+    {
+      "id": "c3eef97c-62fd-401b-aa69-cdd7e3dad572",
+      "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
+      "path": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade/garage-ready/public/style.css",
+      "name": "style.css",
+      "sha256": "ebc401afff122f085660f6614d89320a41b60018de526d0a1c63b0caf375b365",
+      "size": 3455,
+      "kind": "code",
+      "text": ":root{font-family:system-ui,sans-serif;color:#18312d;background:#f2f5f1;line-height:1.5;--dark:#17322d;--accent:#ceeb82}*{box-sizing:border-box}body{margin:0}header{background:var(--dark);color:white;display:flex;justify-content:space-between;align-items:center;padding:15px max(18px,calc((100vw - 780px)/2));gap:12px}.brand{display:flex;gap:10px;align-items:center;font-weight:850;letter-spacing:.05em;white-space:nowrap}.brand small{display:block;font-size:9px;letter-spacing:.2em;color:#b9d6c8}.logo{background:var(--accent);color:var(--dark);border-radius:10px;padding:9px;font-weight:900}.tag{font-size:12px;color:#c5d9d3}main{max-width:780px;margin:auto;padding:18px}.intro{padding:16px 4px 12px}.eyebrow{font-size:11px;letter-spacing:.2em;font-weight:800;color:#47735d}h1{font-size:clamp(30px,7vw,48px);line-height:1.08;margin:8px 0;font-weight:820;letter-spacing:-.045em}h2{font-size:21px;letter-spacing:-.025em;margin:0 0 14px}h3{margin-bottom:8px}p{margin:8px 0;color:#52655e}.summary{background:var(--dark);color:white;border-radius:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:22px}.summary small{color:#b9d6c8;display:block}.summary strong{font-size:42px;color:var(--accent);line-height:1.2}.summary p,.summary ul{grid-column:1/-1;color:white;margin:0}.summary ul:empty{display:none}nav{display:flex;gap:6px;position:sticky;top:0;background:#f2f5f1;padding:12px 0;z-index:2}nav a{flex:1;text-align:center;padding:10px 4px;background:white;border-radius:9px;color:var(--dark);text-decoration:none;font-size:13px;font-weight:700}section:not(.intro):not(.summary){background:white;border:1px solid #dce5dd;border-radius:18px;padding:18px;margin:0 0 16px;scroll-margin-top:65px}label{display:block;font-size:13px;font-weight:700;margin:10px 0}input,select,textarea{display:block;width:100%;font:inherit;min-height:44px;margin-top:5px;padding:10px;border:1px solid #b9c8c0;border-radius:9px;background:#fafcf9;color:#18312d}button{border:0;border-radius:10px;background:var(--dark);color:white;padding:12px 15px;font:inherit;font-weight:700;min-height:44px;cursor:pointer;margin:4px 4px 4px 0}button:disabled{opacity:.6}.secondary{background:#e5eee7;color:var(--dark)}.fields{display:flex;gap:10px;flex-wrap:wrap}.fields label{flex:1;min-width:85px}.note,small{font-size:12px}.check{display:grid;grid-template-columns:1fr minmax(115px,38%);align-items:center;gap:8px;border-bottom:1px solid #e7ece8;padding:7px 0}.check label{margin:0}.check select{margin:0}.repair{border:1px solid #dce5dd;padding:10px;border-radius:10px;margin:8px 0}.offer{background:#f0f6e5;border-radius:12px;padding:14px;margin:10px 0;white-space:pre-wrap}a{color:#275c45}footer{padding:8px}footer small{display:block;margin:12px 0}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #81ab38;outline-offset:2px}\n.confirm{display:flex;align-items:center;gap:10px}.confirm input{width:22px;min-height:22px;margin:0;flex:none}input[type=file]{font-size:14px}details{margin:8px 0;padding:10px;border:1px solid #dce5dd;border-radius:8px}\n@media print{header,nav,button,input[type=file],footer #reset{display:none!important}body,main,section{background:white!important;color:#111!important}.summary{background:white!important;color:#111!important;border:1px solid #888}.summary strong,.summary p,.summary small,.summary ul{color:#111!important}section{break-inside:avoid}main{max-width:none}}\n",
+      "summary": ":root{font-family:system-ui,sans-serif;color:#18312d;background:#f2f5f1;line-height:1.5;--dark:#17322d;--accent:#ceeb82}*{box-sizing:border-box}body{margin:0}header{background:var(--dark);color:white;display:flex;justify-content:space-betwe",
+      "tags": [
+        "b9c8c0",
+        "b9d6c8",
+        "c5d9d3",
+        "captured-code",
+        "ceeb82",
+        "dce5dd",
+        "e5eee7",
+        "e7ece8",
+        "f0f6e5",
+        "f2f5f1",
+        "fafcf9",
+        "garage-ready",
+        "project-918-garage-ready",
+        "reset",
+        "smart-code",
+        "smart-files",
+        "used-car"
+      ],
+      "status": "UNVERIFIED",
+      "revision": 2,
+      "missing": false,
+      "extraction": "text",
+      "extraction_note": "UTF-8 full text",
+      "created_at": "2026-12-20T10:56:18.396+00:00",
+      "updated_at": "2026-12-20T10:58:12.647+00:00"
+    },
+    {
+      "id": "a3997211-e5d9-4570-8410-ad4e59c9bab6",
+      "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
+      "path": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade/garage-ready/public/sw.js",
+      "name": "sw.js",
+      "sha256": "9f0176c73e4c248fb8be04d0008739786a0ab8d0cfbe774638d7bb36493c24a3",
+      "size": 698,
+      "kind": "code",
+      "text": "const cache='garage-ready-shell-v2',assets=['/','/style.css','/app.mjs','/engine.mjs','/smartfile.mjs','/intelligence.mjs','/manifest.webmanifest','/icon.svg'];self.addEventListener('install',e=>e.waitUntil(caches.open(cache).then(c=>c.addAll(assets))));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('garage-ready-shell-')&&k!==cache).map(k=>caches.delete(k))))));self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin||u.pathname.startsWith('/api/'))return;if(assets.includes(u.pathname))e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))});\n",
+      "summary": "const cache='garage-ready-shell-v2',assets=['/','/style.css','/app.mjs','/engine.mjs','/smartfile.mjs','/intelligence.mjs','/manifest.webmanifest','/icon.svg'];self.addEventListener('install',e=>e.waitUntil(caches.open(cache).then(c=>c.addA",
+      "tags": [
+        "captured-code",
+        "garage-ready",
+        "project-918-garage-ready",
+        "smart-code",
+        "smart-files",
+        "used-car"
+      ],
+      "status": "UNVERIFIED",
+      "revision": 2,
+      "missing": false,
+      "extraction": "text",
+      "extraction_note": "UTF-8 full text",
+      "created_at": "2026-12-20T10:56:18.396+00:00",
+      "updated_at": "2026-12-20T10:58:12.647+00:00"
+    },
+    {
+      "id": "7e03686e-b413-4aaa-946c-7ed4bbd75e91",
+      "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
+      "path": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade/garage-ready/test/upgrade.test.mjs",
+      "name": "upgrade.test.mjs",
+      "sha256": "657c14f8c0511a6b38fa0f0bc477c38a1b626d7c67d1070ae8747bf888f48707",
+      "size": 2132,
+      "kind": "code",
+      "text": "import test from 'node:test';import assert from 'node:assert/strict';import {createSmartFile,importSmartFile,digest,canonical} from '../public/smartfile.mjs';import {lookup} from '../public/intelligence.mjs';\nconst state={fields:{vin:'1M8GDM9AXKP042788',quoteConfirmed:true,ask:'5000'},checks:{brakes:'concern'},repairs:[{name:'quote',low:'100',high:'200'}]};\ntest('smart file round trip stable id and revision',async()=>{const file=await createSmartFile(state,{id:'fixture',revision:2,at:'2026-12-20T00:00:00Z'});const out=await importSmartFile(JSON.stringify(file));assert.equal(out.id,'fixture');assert.equal(out.revision,2);assert.deepEqual(out.state,state)});\ntest('tampering detected',async()=>{const file=await createSmartFile(state);file.assessment.fields.ask='1';await assert.rejects(importSmartFile(JSON.stringify(file)),/Integrity/);});\ntest('canonical object order',async()=>assert.equal(await digest({b:1,a:2}),await digest({a:2,b:1})));\ntest('invalid data rejected',async()=>{await assert.rejects(createSmartFile({...state,checks:{fake:'ok'}}));await assert.rejects(createSmartFile({...state,repairs:[{low:'5',high:'2'}]}));await assert.rejects(importSmartFile('x'.repeat(512001)));});\ntest('direct VIN and recall mapped',async()=>{const f=async u=>Response.json(u.includes('DecodeVinValues')?{Results:[{Make:'Fixture',Model:'Car',ModelYear:'2019',ErrorCode:'0'}]}:{results:[{NHTSACampaignNumber:'TEST'}]});assert.equal((await lookup('vin',{vin:state.fields.vin},f)).transport,'direct');assert.equal((await lookup('recalls',{make:'A',model:'B',year:'2019'},f)).results.length,1);});\ntest('proxy fallback and unknown failure',async()=>{const f=async u=>u.startsWith('https:')?Response.json({}, {status:503}):Response.json({make:'A',model:'B',year:'2019'});assert.equal((await lookup('vin',{vin:state.fields.vin},f)).transport,'proxy');await assert.rejects(lookup('vin',{vin:state.fields.vin},async()=>{throw Error('offline')}),/unknown does not mean clear/);});\ntest('invalid VIN prevents network access',async()=>{let calls=0;await assert.rejects(lookup('vin',{vin:'bad'},async()=>{calls++}));assert.equal(calls,0)});\n",
+      "summary": "import test from 'node:test';import assert from 'node:assert/strict';import {createSmartFile,importSmartFile,digest,canonical} from '../public/smartfile.mjs';import {lookup} from '../public/intelligence.mjs'; const state={fields:{vin:'1M8GD",
+      "tags": [
+        "captured-code",
+        "garage-ready",
+        "project-918-garage-ready",
+        "smart-code",
+        "smart-files",
+        "used-car"
+      ],
+      "status": "UNVERIFIED",
+      "revision": 1,
+      "missing": false,
+      "extraction": "text",
+      "extraction_note": "UTF-8 full text",
+      "created_at": "2026-12-20T10:58:12.647+00:00",
+      "updated_at": "2026-12-20T10:58:12.647+00:00"
+    },
+    {
+      "id": "f6536c2b-d18f-470d-b6fc-e58bb5c890cb",
+      "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
+      "path": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade/garage-ready/worker.mjs",
+      "name": "worker.mjs",
+      "sha256": "57c30ec08967d1596b9bbd89ef64ff05367afd1ecd6d5c07d742e9ce5df26881",
+      "size": 2075,
+      "kind": "code",
+      "text": "export function createWorker(assets,fetcher=fetch){\nconst json=(status,data)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});\nreturn {async fetch(req){\nconst u=new URL(req.url);\nif(req.method!=='GET')return json(405,{error:'GET only'});\nif(u.pathname==='/api/vin'||u.pathname==='/api/recalls'){\nlet upstream;\nif(u.pathname==='/api/vin'){const vin=(u.searchParams.get('vin')||'').toUpperCase();if(!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin))return json(400,{error:'Enter a 17-character VIN.'});upstream='https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/'+vin+'?format=json';}\nelse{const make=u.searchParams.get('make'),model=u.searchParams.get('model'),year=u.searchParams.get('year');if(!make||!model||make.length>80||model.length>80||!/^\\d{4}$/.test(year||'')||+year<1981||+year>2100)return json(400,{error:'Enter valid year, make and model.'});upstream='https://api.nhtsa.gov/recalls/recallsByVehicle?'+new URLSearchParams({make,model,modelYear:year});}\ntry{const r=await fetcher(upstream,{signal:AbortSignal.timeout(10000),headers:{Accept:'application/json'},redirect:'error'});if(!r.ok)throw Error();const d=await r.json();if(u.pathname==='/api/vin'){const x=d.Results?.[0];if(!x||!x.Make||!x.Model||!x.ModelYear)throw Error();return json(200,{make:x.Make,model:x.Model,year:x.ModelYear,trim:x.Trim,engine:x.EngineModel,warning:x.ErrorCode==='0'?'':x.ErrorText||'Verify VIN decode',source:upstream});}if(!Array.isArray(d.results))throw Error();return json(200,{results:d.results.map(x=>({id:x.NHTSACampaignNumber,component:x.Component,summary:x.Summary,remedy:x.Remedy})),source:upstream});}catch{return json(502,{error:'NHTSA lookup unavailable or incomplete. Verify manually; no result is not a clean record.'});}}\nconst asset=assets[u.pathname];if(!asset)return json(404,{error:'Not found'});\nreturn new Response(asset.content,{headers:{'Content-Type':asset.type,'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});\n}};\n}\n",
+      "summary": "export function createWorker(assets,fetcher=fetch){ const json=(status,data)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}}); return {asy",
+      "tags": [
+        "captured-code",
+        "garage-ready",
+        "project-918-garage-ready",
+        "smart-code",
+        "smart-files",
+        "used-car"
+      ],
+      "status": "UNVERIFIED",
+      "revision": 1,
+      "missing": false,
+      "extraction": "text",
+      "extraction_note": "UTF-8 full text",
+      "created_at": "2026-12-20T10:58:12.647+00:00",
+      "updated_at": "2026-12-20T10:58:12.647+00:00"
+    },
+    {
+      "id": "706ea12d-4907-4c7b-9624-547052a47440",
+      "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
+      "path": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade/garage-ready/test/worker.test.mjs",
+      "name": "worker.test.mjs",
+      "sha256": "ec2a7a809b020156cd766fc3ee4bf2a25f93a3fa924501caadad2424b69e5328",
+      "size": 1218,
+      "kind": "code",
+      "text": "import test from 'node:test';import assert from 'node:assert/strict';import worker,{createWorker} from '../dist/server/index.js';\nconst req=p=>new Request('https://example.com'+p);\ntest('static route and validation',async()=>{for(const p of ['/','/style.css','/app.mjs','/engine.mjs','/sw.js','/manifest.webmanifest','/icon.svg'])assert.equal((await worker.fetch(req(p))).status,200);assert.equal((await worker.fetch(req('/missing'))).status,404);assert.equal((await worker.fetch(req('/api/vin?vin=bad'))).status,400);});\ntest('upstream VIN and recall mapping',async()=>{const f=async url=>url.includes('DecodeVinValues')?Response.json({Results:[{Make:'Test',Model:'Fixture',ModelYear:'2020',ErrorCode:'0'}]}):Response.json({results:[{NHTSACampaignNumber:'000',Component:'TEST'}]});const w=createWorker({},f);assert.equal((await (await w.fetch(req('/api/vin?vin=1M8GDM9AXKP042788'))).json()).make,'Test');assert.equal((await (await w.fetch(req('/api/recalls?make=Toyota&model=Camry&year=2018'))).json()).results.length,1);});\ntest('upstream failure remains unknown',async()=>{const w=createWorker({},async()=>{throw Error('offline')});assert.equal((await w.fetch(req('/api/vin?vin=1M8GDM9AXKP042788'))).status,502)});\n",
+      "summary": "import test from 'node:test';import assert from 'node:assert/strict';import worker,{createWorker} from '../dist/server/index.js'; const req=p=>new Request('https://example.com'+p); test('static route and validation',async()=>{for(const p of",
+      "tags": [
+        "captured-code",
+        "garage-ready",
+        "project-918-garage-ready",
+        "smart-code",
+        "smart-files",
+        "used-car"
+      ],
+      "status": "UNVERIFIED",
+      "revision": 1,
+      "missing": false,
+      "extraction": "text",
+      "extraction_note": "UTF-8 full text",
+      "created_at": "2026-12-20T10:58:12.647+00:00",
+      "updated_at": "2026-12-20T10:58:12.647+00:00"
+    }
+  ],
+  "edges": [
+    {
+      "id": "8afad31c-0a41-41bc-bf79-6859d8d00bcb",
+      "source": "631e9a2e-2ca1-442a-a948-d32fbe522398",
+      "target": "c3eef97c-62fd-401b-aa69-cdd7e3dad572",
+      "type": "related_to",
+      "status": "suggested",
+      "origin": "shared_topic",
+      "reason": "Shared explicit topic: ceeb82. This suggests related content; it does not establish a dependency or validate a claim.",
+      "evidence": [
+        {
+          "file_id": "631e9a2e-2ca1-442a-a948-d32fbe522398",
+          "line_end": 1,
+          "line_start": 1,
+          "quote": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" rx=\"104\" fill=\"#17322d\"/><path d=\"M104 224 150 139H362L408 224V350H367V319H145V350H104Z\" fill=\"#ceeb82\"/><path d=\"M160 215 185 166H327L352 215Z\" fill=\"#17322d\"/><circle cx=\"154\" cy=\"265\" r=\"21\" fill=\"#17322d\"/><circle cx=\"358\" cy=\"265\" r=\"21\" fill=\"#17322d\"/></svg>",
+          "revision": 1
+        },
+        {
+          "file_id": "c3eef97c-62fd-401b-aa69-cdd7e3dad572",
+          "line_end": 1,
+          "line_start": 1,
+          "quote": ":root{font-family:system-ui,sans-serif;color:#18312d;background:#f2f5f1;line-height:1.5;--dark:#17322d;--accent:#ceeb82}*{box-sizing:border-box}body{margin:0}header{background:var(--dark);color:white;display:flex;justify-content:space-between;align-items:center;padding:15px max(18px,calc((100vw - 780px)/2));gap:12px}.brand{display:flex;gap:10px;align-items:center;font-weight:850;letter-spacing:.05em;white-space:nowrap}.brand small{display:block;font-size:9px;letter-spacing:.2em;color:#b9d6c8}.logo{background:var(--accent);color:var(--dark);border-radius:10px;padding:9px;font-weight:900}.tag{font-size:12px;color:#c5d9d3}main{max-width:780px;margin:auto;padding:18px}.intro{padding:16px 4px 12px}.eyebrow{font-size:11px;letter-spacing:.2em;font-weight:800;color:#47735d}h1{font-size:clamp(30px,7vw,48px);line-height:1.08;margin:8px 0;font-weight:820;letter-spacing:-.045em}h2{font-size:21px;letter-spacing:-.025em;margin:0 0 14px}h3{margin-bottom:8px}p{margin:8px 0;color:#52655e}.summary{background:var(--dark);color:white;border-radius:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:22px}.summary small{color:#b9d6c8;display:block}.summary strong{font-size:42px;color:var(--accent);line-height:1.2}.summary p,.summary ul{grid-column:1/-1;color:white;margin:0}.summary ul:empty{display:none}nav{display:flex;gap:6px;position:sticky;top:0;background:#f2f5f1;padding:12px 0;z-index:2}nav a{flex:1;text-align:center;padding:10px 4px;background:white;border-radius:9px;color:var(--dark);text-decoration:none;font-size:13px;font-weight:700}section:not(.intro):not(.summary){background:white;border:1px solid #dce5dd;border-radius:18px;padding:18px;margin:0 0 16px;scroll-margin-top:65px}label{display:block;font-size:13px;font-weight:700;margin:10px 0}input,select,textarea{display:block;width:100%;font:inherit;min-height:44px;margin-top:5px;padding:10px;border:1px solid #b9c8c0;border-radius:9px;background:#fafcf9;color:#18312d}button{border:0;border-radius:10px;background:var(--dark);color:white;padding:12px 15px;font:inherit;font-weight:700;min-height:44px;cursor:pointer;margin:4px 4px 4px 0}button:disabled{opacity:.6}.secondary{background:#e5eee7;color:var(--dark)}.fields{display:flex;gap:10px;flex-wrap:wrap}.fields label{flex:1;min-width:85px}.note,small{font-size:12px}.check{display:grid;grid-template-columns:1fr minmax(115px,38%);align-items:center;gap:8px;border-bottom:1px solid #e7ece8;padding:7px 0}.check label{margin:0}.check select{margin:0}.repair{border:1px solid #dce5dd;padding:10px;border-radius:10px;margin:8px 0}.offer{background:#f0f6e5;border-radius:12px;padding:14px;margin:10px 0;white-space:pre-wrap}a{color:#275c45}footer{padding:8px}footer small{display:block;margin:12px 0}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #81ab38;outline-offset:2px}",
+          "revision": 2
+        }
+      ],
+      "source_revision": 1,
+      "target_revision": 2,
+      "created_at": "2026-12-20T10:56:18.401+00:00",
+      "updated_at": "2026-12-20T10:58:12.654+00:00",
+      "stale": false
+    }
+  ],
+  "folders": [
+    {
+      "id": "e0221538-5f36-4e62-9fb4-1f9feb0252d5",
+      "name": "All captured code",
+      "query": {
+        "kind": "",
+        "status": "",
+        "tags": [
+          "captured-code"
+        ],
+        "text": ""
+      },
+      "created_at": "2026-12-20T10:56:18.397+00:00",
+      "count": 18
+    },
+    {
+      "id": "d9f3a25a-6870-4e9f-98fb-45254bc7501a",
+      "name": "Garage Ready",
+      "query": {
+        "kind": "",
+        "status": "",
+        "tags": [
+          "project-918-garage-ready"
+        ],
+        "text": ""
+      },
+      "created_at": "2026-12-20T10:56:18.397+00:00",
+      "count": 18
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-20T10:58:12.654+00:00",
+      "action": "code_capture",
+      "detail": "{\"files\": 18, \"project_id\": \"918-garage-ready\", \"purpose\": \"Upgrade buyer toolkit, direct NHTSA lookup, portable smart files and hosted worker build\", \"run_id\": \"6deae116-84e0-4bd0-8aef-13fce074be47\"}"
+    },
+    {
+      "at": "2026-12-20T10:56:18.402+00:00",
+      "action": "code_capture",
+      "detail": "{\"files\": 12, \"project_id\": \"918-garage-ready\", \"purpose\": \"Capture upstream baseline 362727a before v0.2.0 upgrade\", \"run_id\": \"5c0fb972-07d0-42dc-a875-cacddb4097df\"}"
+    }
+  ],
+  "stats": {
+    "files": 18,
+    "active_files": 18,
+    "missing_files": 0,
+    "suggested_links": 1,
+    "accepted_links": 0,
+    "stale_links": 0
+  },
+  "policy": {
+    "originals_modified": false,
+    "auto_link_method": "shared explicit registered topic or #hashtag with exact line evidence in both files",
+    "topic_registry": {
+      "gpram": [
+        "gpram"
+      ],
+      "glyphmatics": [
+        "glyphmatics",
+        "glyph matics"
+      ],
+      "fredkin": [
+        "fredkin"
+      ],
+      "compute-world": [
+        "compute world",
+        "compute-world"
+      ],
+      "qstation": [
+        "qstation",
+        "q station"
+      ],
+      "esp32": [
+        "esp32"
+      ],
+      "skynet": [
+        "skynet"
+      ],
+      "empathos": [
+        "empathos",
+        "aletheios empathos"
+      ],
+      "adtv": [
+        "adtv",
+        "ad tv"
+      ],
+      "vishash": [
+        "vishash"
+      ],
+      "prompt-forge": [
+        "prompt forge",
+        "prompt-forge"
+      ],
+      "genesis": [
+        "genesis"
+      ],
+      "smart-storage": [
+        "smart storage",
+        "smart-storage"
+      ]
+    },
+    "max_text_bytes": 4194304,
+    "max_file_bytes": 268435456,
+    "max_files_per_scan": 10000,
+    "max_link_files_per_tag": 200,
+    "complete_file_backup": false
+  },
+  "capture_schema_version": "918.smart-code-capture.v0.1",
+  "capture_projects": [
+    {
+      "project_id": "918-garage-ready",
+      "name": "Garage Ready",
+      "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
+      "updated_at": "2026-12-20T10:58:12.647+00:00"
+    }
+  ],
+  "file_contexts": [
+    {
+      "project_id": "918-garage-ready",
+      "relative_path": "garage-ready/build.mjs",
+      "file_id": "3b0e23f2-3c5e-467f-a6a4-a8a7cd9813e0",
+      "artifact_ref": {}
+    },
+    {
+      "project_id": "918-garage-ready",
+      "relative_path": "garage-ready/package.json",
+      "file_id": "de545fc5-549e-4508-b64f-307245fdb929",
+      "artifact_ref": {}
+    },
+    {
+      "project_id": "918-garage-ready",
+      "relative_path": "garage-ready/public/app.mjs",
+      "file_id": "5a4a814f-9571-4ad2-afcc-0d03ae136e82",
+      "artifact_ref": {}
+    },
+    {
+      "project_id": "918-garage-ready",
+      "relative_path": "garage-ready/public/engine.mjs",
+      "file_id": "4ac121c4-ae53-4bf0-a39a-23a91ab199ba",
+      "artifact_ref": {}
+    },
+    {
+      "project_id": "918-garage-ready",
+      "relative_path": "garage-ready/public/icon.svg",
+      "file_id": "631e9a2e-2ca1-442a-a948-d32fbe522398",
+      "artifact_ref": {}
+    },
+    {
+      "project_id": "918-garage-ready",
+      "relative_path": "garage-ready/public/index.html",
+      "file_id": "fab5cde6-051a-4455-96cb-c4b50d3c7374",
+      "artifact_ref": {}
+    },
+    {
+      "project_id": "918-garage-ready",
+      "relative_path": "garage-ready/public/intelligence.mjs",
+      "file_id": "beec5ba7-8bc4-44f8-be09-44da5bb9e818",
+      "artifact_ref": {}
+    },
+    {
+      "project_id": "918-garage-ready",
+      "relative_path": "garage-ready/public/manifest.webmanifest",
+      "file_id": "6bf4632e-11d5-4015-881a-3dc2f7088539",
+      "artifact_ref": {}
+    },
+    {
+      "project_id": "918-garage-ready",
+      "relative_path": "garage-ready/public/smartfile.mjs",
+      "file_id": "71cc021c-ee3c-428c-8dbf-cf5f000a431b",
+      "artifact_ref": {}
+    },
+    {
+      "project_id": "918-garage-ready",
+      "relative_path": "garage-ready/public/style.css",
+      "file_id": "c3eef97c-62fd-401b-aa69-cdd7e3dad572",
+      "artifact_ref": {}
+    },
+    {
+      "project_id": "918-garage-ready",
+      "relative_path": "garage-ready/public/sw.js",
+      "file_id": "a3997211-e5d9-4570-8410-ad4e59c9bab6",
+      "artifact_ref": {}
+    },
+    {
+      "project_id": "918-garage-ready",
+      "relative_path": "garage-ready/server.mjs",
+      "file_id": "e96f27b6-2243-4bed-bcad-590a06643944",
+      "artifact_ref": {}
+    },
+    {
+      "project_id": "918-garage-ready",
+      "relative_path": "garage-ready/test/engine.test.mjs",
+      "file_id": "3c42c6aa-f83e-4b04-a7fc-acb0813f715c",
+      "artifact_ref": {}
+    },
+    {
+      "project_id": "918-garage-ready",
+      "relative_path": "garage-ready/test/server.test.mjs",
+      "file_id": "3bc1260e-e688-4d60-938b-4de62c8ab558",
+      "artifact_ref": {}
+    },
+    {
+      "project_id": "918-garage-ready",
+      "relative_path": "garage-ready/test/upgrade.test.mjs",
+      "file_id": "7e03686e-b413-4aaa-946c-7ed4bbd75e91",
+      "artifact_ref": {}
+    },
+    {
+      "project_id": "918-garage-ready",
+      "relative_path": "garage-ready/test/worker.test.mjs",
+      "file_id": "706ea12d-4907-4c7b-9624-547052a47440",
+      "artifact_ref": {}
+    },
+    {
+      "project_id": "918-garage-ready",
+      "relative_path": "garage-ready/worker.mjs",
+      "file_id": "f6536c2b-d18f-470d-b6fc-e58bb5c890cb",
+      "artifact_ref": {}
+    },
+    {
+      "project_id": "918-garage-ready",
+      "relative_path": "index.html",
+      "file_id": "8f28fff2-0948-48d3-bb91-c102872c4a61",
+      "artifact_ref": {}
+    }
+  ],
+  "capture_runs": [
+    {
+      "id": "6deae116-84e0-4bd0-8aef-13fce074be47",
+      "at": "2026-12-20T10:58:12.647+00:00",
+      "project_id": "918-garage-ready",
+      "purpose": "Upgrade buyer toolkit, direct NHTSA lookup, portable smart files and hosted worker build",
+      "validation": {
+        "source_asserted": true,
+        "status": "VERIFIED",
+        "summary": "24/24 combined local unit/HTTP/Worker fixture tests; hosted production and device tests separate."
+      },
+      "files": [
+        {
+          "extraction": "text",
+          "file_id": "8f28fff2-0948-48d3-bb91-c102872c4a61",
+          "file_status": "UNVERIFIED",
+          "outcome": "unchanged",
+          "relative_path": "index.html",
+          "revision": 1,
+          "sha256": "92194be63b0fc003c593a3c6205132df5ee0d51a33715a0ef101a577ff9a4d69"
+        },
+        {
+          "extraction": "text",
+          "file_id": "e96f27b6-2243-4bed-bcad-590a06643944",
+          "file_status": "UNVERIFIED",
+          "outcome": "revised",
+          "relative_path": "garage-ready/server.mjs",
+          "revision": 2,
+          "sha256": "f70b1a206c3678d341dcb697f018b896780f3ac93898dd074a502087fea70e10"
+        },
+        {
+          "extraction": "text",
+          "file_id": "f6536c2b-d18f-470d-b6fc-e58bb5c890cb",
+          "file_status": "UNVERIFIED",
+          "outcome": "added",
+          "relative_path": "garage-ready/worker.mjs",
+          "revision": 1,
+          "sha256": "57c30ec08967d1596b9bbd89ef64ff05367afd1ecd6d5c07d742e9ce5df26881"
+        },
+        {
+          "extraction": "text",
+          "file_id": "de545fc5-549e-4508-b64f-307245fdb929",
+          "file_status": "UNVERIFIED",
+          "outcome": "revised",
+          "relative_path": "garage-ready/package.json",
+          "revision": 2,
+          "sha256": "3cea6b71052b147d210d899f39568b3ec67a9bc71d2b8e3dfe46a72ced5445fd"
+        },
+        {
+          "extraction": "text",
+          "file_id": "3b0e23f2-3c5e-467f-a6a4-a8a7cd9813e0",
+          "file_status": "UNVERIFIED",
+          "outcome": "added",
+          "relative_path": "garage-ready/build.mjs",
+          "revision": 1,
+          "sha256": "6e50cb3ab45abe91c80846ee8fff0f62c3cf19f398f613f7797e352328308311"
+        },
+        {
+          "extraction": "text",
+          "file_id": "3bc1260e-e688-4d60-938b-4de62c8ab558",
+          "file_status": "UNVERIFIED",
+          "outcome": "unchanged",
+          "relative_path": "garage-ready/test/server.test.mjs",
+          "revision": 1,
+          "sha256": "69665261dc2e70ea7610478698db1781192ef6b9a879dc946674a5cb399f3bc7"
+        },
+        {
+          "extraction": "text",
+          "file_id": "706ea12d-4907-4c7b-9624-547052a47440",
+          "file_status": "UNVERIFIED",
+          "outcome": "added",
+          "relative_path": "garage-ready/test/worker.test.mjs",
+          "revision": 1,
+          "sha256": "ec2a7a809b020156cd766fc3ee4bf2a25f93a3fa924501caadad2424b69e5328"
+        },
+        {
+          "extraction": "text",
+          "file_id": "3c42c6aa-f83e-4b04-a7fc-acb0813f715c",
+          "file_status": "UNVERIFIED",
+          "outcome": "unchanged",
+          "relative_path": "garage-ready/test/engine.test.mjs",
+          "revision": 1,
+          "sha256": "49114ce8cb0a77ba60f5870bdf54955c79dc62ff03ef6955a573cb68c479f9f5"
+        },
+        {
+          "extraction": "text",
+          "file_id": "7e03686e-b413-4aaa-946c-7ed4bbd75e91",
+          "file_status": "UNVERIFIED",
+          "outcome": "added",
+          "relative_path": "garage-ready/test/upgrade.test.mjs",
+          "revision": 1,
+          "sha256": "657c14f8c0511a6b38fa0f0bc477c38a1b626d7c67d1070ae8747bf888f48707"
+        },
+        {
+          "extraction": "text",
+          "file_id": "71cc021c-ee3c-428c-8dbf-cf5f000a431b",
+          "file_status": "UNVERIFIED",
+          "outcome": "added",
+          "relative_path": "garage-ready/public/smartfile.mjs",
+          "revision": 1,
+          "sha256": "1f0f10eb73660e77cd60fbffc7ebbf672ae2b13dd84c491fc496e2ef39fb874f"
+        },
+        {
+          "extraction": "text",
+          "file_id": "beec5ba7-8bc4-44f8-be09-44da5bb9e818",
+          "file_status": "UNVERIFIED",
+          "outcome": "added",
+          "relative_path": "garage-ready/public/intelligence.mjs",
+          "revision": 1,
+          "sha256": "fd49a5ddd8bc23bd684e0e1eec04e2179c992cdcd18ee4a642a080b138fe834f"
+        },
+        {
+          "extraction": "text",
+          "file_id": "c3eef97c-62fd-401b-aa69-cdd7e3dad572",
+          "file_status": "UNVERIFIED",
+          "outcome": "revised",
+          "relative_path": "garage-ready/public/style.css",
+          "revision": 2,
+          "sha256": "ebc401afff122f085660f6614d89320a41b60018de526d0a1c63b0caf375b365"
+        },
+        {
+          "extraction": "metadata_only",
+          "file_id": "6bf4632e-11d5-4015-881a-3dc2f7088539",
+          "file_status": "UNVERIFIED",
+          "outcome": "unchanged",
+          "relative_path": "garage-ready/public/manifest.webmanifest",
+          "revision": 1,
+          "sha256": "e29c866b2ad7df58cd70dde7e8204c161fd4ff4e0e8f12dbd734b7820af2edc9"
+        },
+        {
+          "extraction": "text",
+          "file_id": "5a4a814f-9571-4ad2-afcc-0d03ae136e82",
+          "file_status": "UNVERIFIED",
+          "outcome": "revised",
+          "relative_path": "garage-ready/public/app.mjs",
+          "revision": 2,
+          "sha256": "3be99954cda7c7c4c195c1dd2188315f1c5d341cc20bf5b5fd1a761e09f5b70f"
+        },
+        {
+          "extraction": "text",
+          "file_id": "a3997211-e5d9-4570-8410-ad4e59c9bab6",
+          "file_status": "UNVERIFIED",
+          "outcome": "revised",
+          "relative_path": "garage-ready/public/sw.js",
+          "revision": 2,
+          "sha256": "9f0176c73e4c248fb8be04d0008739786a0ab8d0cfbe774638d7bb36493c24a3"
+        },
+        {
+          "extraction": "text",
+          "file_id": "4ac121c4-ae53-4bf0-a39a-23a91ab199ba",
+          "file_status": "UNVERIFIED",
+          "outcome": "revised",
+          "relative_path": "garage-ready/public/engine.mjs",
+          "revision": 2,
+          "sha256": "7ecf3cbc07eecfd30049aa415b68b79da8fa93cba818e7d7b69322af0bb45e20"
+        },
+        {
+          "extraction": "text",
+          "file_id": "631e9a2e-2ca1-442a-a948-d32fbe522398",
+          "file_status": "UNVERIFIED",
+          "outcome": "unchanged",
+          "relative_path": "garage-ready/public/icon.svg",
+          "revision": 1,
+          "sha256": "ff7379da32e55adeccd9d1729d0748ca4151d51ece36b0cad526a3dbc04a45ab"
+        },
+        {
+          "extraction": "text",
+          "file_id": "fab5cde6-051a-4455-96cb-c4b50d3c7374",
+          "file_status": "UNVERIFIED",
+          "outcome": "revised",
+          "relative_path": "garage-ready/public/index.html",
+          "revision": 2,
+          "sha256": "dfc1356b33a8ce30739e1f761d4b867a9bba970d1afb74942daba33821e5209d"
+        }
+      ]
+    },
+    {
+      "id": "5c0fb972-07d0-42dc-a875-cacddb4097df",
+      "at": "2026-12-20T10:56:18.396+00:00",
+      "project_id": "918-garage-ready",
+      "purpose": "Capture upstream baseline 362727a before v0.2.0 upgrade",
+      "validation": {
+        "source_asserted": true,
+        "status": "VERIFIED",
+        "summary": "Baseline Node tests 14/14; upstream Git commit 362727a; hosted proxy 502."
+      },
+      "files": [
+        {
+          "extraction": "text",
+          "file_id": "8f28fff2-0948-48d3-bb91-c102872c4a61",
+          "file_status": "UNVERIFIED",
+          "outcome": "added",
+          "relative_path": "index.html",
+          "revision": 1,
+          "sha256": "92194be63b0fc003c593a3c6205132df5ee0d51a33715a0ef101a577ff9a4d69"
+        },
+        {
+          "extraction": "text",
+          "file_id": "e96f27b6-2243-4bed-bcad-590a06643944",
+          "file_status": "UNVERIFIED",
+          "outcome": "added",
+          "relative_path": "garage-ready/server.mjs",
+          "revision": 1,
+          "sha256": "44d3db766ee320f94ca496e02d3f3828d96287904f8c075b8806cc0224e83a2e"
+        },
+        {
+          "extraction": "text",
+          "file_id": "de545fc5-549e-4508-b64f-307245fdb929",
+          "file_status": "UNVERIFIED",
+          "outcome": "added",
+          "relative_path": "garage-ready/package.json",
+          "revision": 1,
+          "sha256": "1cce7c5301103d4377339012ccecca13f50cdaccb38b0105677e51d9e30884b3"
+        },
+        {
+          "extraction": "text",
+          "file_id": "3bc1260e-e688-4d60-938b-4de62c8ab558",
+          "file_status": "UNVERIFIED",
+          "outcome": "added",
+          "relative_path": "garage-ready/test/server.test.mjs",
+          "revision": 1,
+          "sha256": "69665261dc2e70ea7610478698db1781192ef6b9a879dc946674a5cb399f3bc7"
+        },
+        {
+          "extraction": "text",
+          "file_id": "3c42c6aa-f83e-4b04-a7fc-acb0813f715c",
+          "file_status": "UNVERIFIED",
+          "outcome": "added",
+          "relative_path": "garage-ready/test/engine.test.mjs",
+          "revision": 1,
+          "sha256": "49114ce8cb0a77ba60f5870bdf54955c79dc62ff03ef6955a573cb68c479f9f5"
+        },
+        {
+          "extraction": "text",
+          "file_id": "c3eef97c-62fd-401b-aa69-cdd7e3dad572",
+          "file_status": "UNVERIFIED",
+          "outcome": "added",
+          "relative_path": "garage-ready/public/style.css",
+          "revision": 1,
+          "sha256": "dc032ddb4eaffedbb942cbc462bfa86d5e20b506ae08234dbdf12109c1c8ca70"
+        },
+        {
+          "extraction": "metadata_only",
+          "file_id": "6bf4632e-11d5-4015-881a-3dc2f7088539",
+          "file_status": "UNVERIFIED",
+          "outcome": "added",
+          "relative_path": "garage-ready/public/manifest.webmanifest",
+          "revision": 1,
+          "sha256": "e29c866b2ad7df58cd70dde7e8204c161fd4ff4e0e8f12dbd734b7820af2edc9"
+        },
+        {
+          "extraction": "text",
+          "file_id": "5a4a814f-9571-4ad2-afcc-0d03ae136e82",
+          "file_status": "UNVERIFIED",
+          "outcome": "added",
+          "relative_path": "garage-ready/public/app.mjs",
+          "revision": 1,
+          "sha256": "020e69051ca45b72e2aa63ed7cf78a3f757e48120ca6c18578d2f08fcd22064e"
+        },
+        {
+          "extraction": "text",
+          "file_id": "a3997211-e5d9-4570-8410-ad4e59c9bab6",
+          "file_status": "UNVERIFIED",
+          "outcome": "added",
+          "relative_path": "garage-ready/public/sw.js",
+          "revision": 1,
+          "sha256": "5da1c82aadff06fa1f6bc0894a1dfa31f51b7024e11f41ace68ad8e75a6bcb02"
+        },
+        {
+          "extraction": "text",
+          "file_id": "4ac121c4-ae53-4bf0-a39a-23a91ab199ba",
+          "file_status": "UNVERIFIED",
+          "outcome": "added",
+          "relative_path": "garage-ready/public/engine.mjs",
+          "revision": 1,
+          "sha256": "742dc6ac953101aabc5439d49aa8f91a82e55b1d34baa51104f6abe267d1930f"
+        },
+        {
+          "extraction": "text",
+          "file_id": "631e9a2e-2ca1-442a-a948-d32fbe522398",
+          "file_status": "UNVERIFIED",
+          "outcome": "added",
+          "relative_path": "garage-ready/public/icon.svg",
+          "revision": 1,
+          "sha256": "ff7379da32e55adeccd9d1729d0748ca4151d51ece36b0cad526a3dbc04a45ab"
+        },
+        {
+          "extraction": "text",
+          "file_id": "fab5cde6-051a-4455-96cb-c4b50d3c7374",
+          "file_status": "UNVERIFIED",
+          "outcome": "added",
+          "relative_path": "garage-ready/public/index.html",
+          "revision": 1,
+          "sha256": "6914b7625d15ba9c3d42f849fa41482ac3c4e2fbbaddd4b223fa2ba7e3ddc3d4"
+        }
+      ]
+    }
+  ]
+}

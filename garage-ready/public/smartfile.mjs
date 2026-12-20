@@ -1,0 +1,15 @@
+import {checklist,validVin,money} from './engine.mjs';
+export const SCHEMA='918.garage-ready.smartfile.v1';
+const keys=['vin','year','make','model','miles','ask','recallState','codes','value','budget','quoteConfirmed'];
+const states=new Set(['unknown','ok','concern','fail']);
+const checkIds=new Set(checklist.map(x=>x[0]));
+const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+export function canonical(x){if(Array.isArray(x))return '['+x.map(canonical).join(',')+']';if(plain(x))return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}';return JSON.stringify(x);}
+export async function digest(x){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(canonical(x)));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+function str(x,n=200){if(typeof x!=='string'||x.length>n)throw Error('Invalid or oversized smart-file text');return x}
+export function sanitizeState(s){if(!plain(s)||!plain(s.fields)||!plain(s.checks)||!Array.isArray(s.repairs)||s.repairs.length>100)throw Error('Invalid assessment structure');const fields={},checks={},repairs=[];for(const k of keys){if(s.fields[k]!==undefined){const v=s.fields[k];if(k==='quoteConfirmed'){if(typeof v!=='boolean')throw Error('Invalid repair confirmation');fields[k]=v}else{fields[k]=str(v,k==='codes'?4000:200);if(['miles','ask','value','budget'].includes(k)&&v!==''&&money(v)===null)throw Error('Invalid numeric field');if(k==='vin'&&v&&!validVin(v))throw Error('Invalid VIN');if(k==='recallState'&&!['unknown','checked','open'].includes(v))throw Error('Invalid recall status')}}}
+for(const [k,v] of Object.entries(s.checks)){if(!checkIds.has(k)||!states.has(v))throw Error('Invalid inspection item');checks[k]=v}
+for(const r of s.repairs){if(!plain(r))throw Error('Invalid repair record');const low=str(r.low??''),high=str(r.high??'');if(low!==''&&money(low)===null||high!==''&&money(high)===null)throw Error('Invalid repair amount');if(low!==''&&high!==''&&Number(low)>Number(high))throw Error('Invalid repair range');repairs.push({name:str(r.name??'',500),low,high})}
+return {fields,checks,repairs};}
+export async function createSmartFile(state,{id=crypto.randomUUID(),revision=1,at=new Date().toISOString()}={}){if(!Number.isSafeInteger(revision)||revision<1)throw Error('Invalid revision');const payload=sanitizeState(state);const content={schema:SCHEMA,id:str(id,100),revision,exportedAt:str(at,100),assessment:payload};return {...content,sha256:await digest(content)}}
+export async function importSmartFile(raw){if(typeof raw!=='string'||raw.length>512000)throw Error('Smart file exceeds 512 KB');let x;try{x=JSON.parse(raw)}catch{throw Error('Invalid JSON')};if(!plain(x)||x.schema!==SCHEMA||typeof x.sha256!=='string'||!/^[a-f0-9]{64}$/.test(x.sha256)||!Number.isSafeInteger(x.revision)||x.revision<1)throw Error('Unsupported or invalid smart file');const {sha256,...content}=x;if(await digest(content)!==sha256)throw Error('Integrity check failed');const state=sanitizeState(x.assessment);return {id:str(x.id,100),revision:x.revision,state,exportedAt:str(x.exportedAt,100)}}
