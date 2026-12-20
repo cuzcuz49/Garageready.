@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {validVin,vinCheck,assessment,estimate,offer,parseCodes,checklist,money} from '../public/engine.mjs';
+test('VIN format and check digit',()=>{assert(validVin('1M8GDM9AXKP042788'));assert(vinCheck('1M8GDM9AXKP042788'));assert(!vinCheck('1M8GDM9A1KP042788'));assert(!validVin('I'.repeat(17)))});
+test('unknown never passes',()=>{assert.deepEqual(assessment(),{risk:null,coverage:0,holds:[],status:'INCOMPLETE — verify remaining items'})});
+test('critical concern hold',()=>{const a=assessment({brakes:'concern'});assert.equal(a.risk,50);assert(a.holds.length);assert(a.coverage<100)});
+test('complete all pass',()=>{const a=assessment(Object.fromEntries(checklist.map(([id])=>[id,'ok'])),'checked');assert.equal(a.risk,0);assert.equal(a.coverage,100);assert.equal(a.status,'NO CHECKLIST CONCERNS REPORTED')});
+test('recall and diagnostic holds',()=>{assert.equal(assessment({},'open',parseCodes('P0300')).holds.length,2)});
+test('weighted risk arithmetic',()=>{assert.equal(assessment({brakes:'fail',tires:'ok'}).risk,56)});
+test('repair ranges',()=>{assert.deepEqual(estimate([{low:100,high:200},{low:50,high:80}]),{low:150,high:280});assert.throws(()=>estimate([{low:2,high:1}]));assert.throws(()=>estimate([{low:'',high:1}]))});
+test('offer bounded and missing data',()=>{assert.deepEqual(offer(10000,{low:500,high:1000},9000),{opening:8000,ceiling:8500});assert.equal(offer('',{low:0,high:0},1000),null);assert.deepEqual(offer(10,{low:50,high:100},10),{opening:0,ceiling:0})});
+test('code normalization',()=>{assert.deepEqual(parseCodes('p0300, P0300; U1234 nonsense').map(x=>x.code),['P0300','U1234'])});
+test('money validation',()=>{assert.equal(money(-1),null);assert.equal(money(Infinity),null);assert.equal(money(0),0)});

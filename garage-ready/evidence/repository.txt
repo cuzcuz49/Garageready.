@@ -1,0 +1,2 @@
+Git baseline attempt: git ls-remote https://github.com/918Tech/Garageready. HEAD
+Result: SSL certificate problem: self-signed certificate in certificate chain; no checkout or push.

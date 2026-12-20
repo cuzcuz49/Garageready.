@@ -1,0 +1,1 @@
+BLOCKED: attempted Playwright Chromium mobile browser test. /usr/bin/chromium wrapper launched but /usr/lib/chromium/chromium was not found (exit 127). UI interactions, offline reload, install and mobile physical-device behavior remain unverified. JavaScript syntax checks passed.

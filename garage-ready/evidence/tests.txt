@@ -1,0 +1,26 @@
+
+> 918-garage-ready@0.1.0 test
+> node --test
+
+✔ VIN format and check digit (1.229382ms)
+✔ unknown never passes (0.780826ms)
+✔ critical concern hold (0.395556ms)
+✔ complete all pass (0.210267ms)
+✔ recall and diagnostic holds (0.318159ms)
+✔ weighted risk arithmetic (0.177708ms)
+✔ repair ranges (0.372861ms)
+✔ offer bounded and missing data (0.309717ms)
+✔ code normalization (0.494645ms)
+✔ money validation (0.419642ms)
+✔ static assets and methods (46.596768ms)
+✔ VIN fixture mapped and URL restricted (13.358231ms)
+✔ recall fixture and empty response (6.118005ms)
+✔ upstream error fails closed (2.473867ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 267.194062
