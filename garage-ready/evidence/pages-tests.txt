@@ -1,0 +1,41 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> 918-garage-ready@0.2.0 test
+> node build.mjs && node --test
+
+✔ VIN format and check digit (1.570876ms)
+✔ unknown never passes (0.974317ms)
+✔ critical concern hold (0.320002ms)
+✔ complete all pass (0.296226ms)
+✔ recall and diagnostic holds (0.402176ms)
+✔ weighted risk arithmetic (0.225609ms)
+✔ repair ranges (0.549818ms)
+✔ offer bounded and missing data (0.280273ms)
+✔ code normalization (0.442196ms)
+✔ money validation (0.361755ms)
+✔ manifest works under GitHub project subdirectory (10.581755ms)
+✔ offline shell caches scoped URLs, handles only own assets and preserves other caches (5.480265ms)
+✔ landing page links to buyer toolkit (2.226679ms)
+✔ GitHub Pages lookup never calls nonexistent same-origin API (2.943313ms)
+✔ static assets and methods (64.854383ms)
+✔ VIN fixture mapped and URL restricted (19.154043ms)
+✔ recall fixture and empty response (6.08093ms)
+✔ upstream error fails closed (3.50502ms)
+✔ smart file round trip stable id and revision (18.734591ms)
+✔ tampering detected (6.077745ms)
+✔ canonical object order (3.467694ms)
+✔ invalid data rejected (0.493022ms)
+✔ direct VIN and recall mapped (5.182716ms)
+✔ proxy fallback and unknown failure (1.050312ms)
+✔ invalid VIN prevents network access (0.281675ms)
+✔ static route and validation (9.117254ms)
+✔ upstream VIN and recall mapping (3.614925ms)
+✔ upstream failure remains unknown (0.580294ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 265.193792

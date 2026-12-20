@@ -1,1 +1,1 @@
-{"name":"Garage Ready","short_name":"Garage Ready","start_url":"/","display":"standalone","background_color":"#f2f5f1","theme_color":"#162c28","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{"name":"Garage Ready","short_name":"Garage Ready","start_url":"./","scope":"./","display":"standalone","background_color":"#f2f5f1","theme_color":"#162c28","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}

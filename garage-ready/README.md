@@ -38,3 +38,6 @@ Run on the Lenovo and open on the S25 Ultra. Verify a known VIN, live model reca
 - Read-only text/JSON diagnostic code report extraction; no hardware connection claimed. Print or save the assessment via browser print.
 - Project-owned Smart Code catalog lives under `.918-smart-storage/` at the repository root. It records source IDs, content revisions, hashes and validation context.
 - Live site: https://garage-ready-918.nine1eight.chatgpt.site
+
+## GitHub Pages
+The original repository uses Pages from `main`, root folder. The free toolkit lives at `garage-ready/public/` and is linked on the existing product landing page. The manifest, offline cache and icon use project-relative URLs. GitHub Pages cannot execute the Node/Worker proxy; the browser uses official NHTSA endpoints directly and reports unknown on lookup failure. Browser-local assessments on different hosting origins are separate; export/import a Smart File to move them.

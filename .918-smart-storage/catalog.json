@@ -1,7 +1,7 @@
 {
   "schema_version": "918.smart-storage.v0.1",
   "mode": "local",
-  "generated_at": "2026-12-20T10:58:12.660+00:00",
+  "generated_at": "2026-12-20T11:19:55.384+00:00",
   "files": [
     {
       "id": "5a4a814f-9571-4ad2-afcc-0d03ae136e82",
@@ -169,12 +169,13 @@
       "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
       "path": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade/index.html",
       "name": "index.html",
-      "sha256": "92194be63b0fc003c593a3c6205132df5ee0d51a33715a0ef101a577ff9a4d69",
-      "size": 5387,
+      "sha256": "f47da2cb837898b3e79fe492b19d56f16b7b51436ba01be06d38fea046b7336b",
+      "size": 5457,
       "kind": "code",
-      "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<meta name=\"description\" content=\"GarageReady Used-Car Buyer's Inspection Kit — a practical printable checklist to help you inspect a used vehicle before you buy.\">\n<title>GarageReady | Used-Car Buyer's Inspection Kit</title>\n<style>\n:root{--navy:#10243a;--blue:#1769aa;--light:#f3f7fb;--ink:#172536;--muted:#5b6b7b;--line:#dce5ee}\n*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.6;background:#fff}\nheader{background:linear-gradient(135deg,#10243a,#174e7a);color:white;padding:22px max(6vw,20px)}\nnav{max-width:1050px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:800;font-size:1.35rem;letter-spacing:.4px}.brand span{color:#8ecbff}\n.hero{max-width:1050px;margin:auto;padding:70px 20px 76px;color:white}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-weight:bold;color:#a8d8ff;font-size:.8rem}\nh1{font-size:clamp(2.3rem,6vw,4.4rem);line-height:1.05;margin:14px 0 18px;max-width:760px}.hero p{font-size:1.15rem;max-width:650px;color:#e4edf5}\n.btn{display:inline-block;background:#fff;color:#123c60;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:9px;margin:12px 10px 0 0}.btn.primary{background:#1682d4;color:#fff}.price{font-size:1.45rem;font-weight:800;margin-top:20px}\nmain{max-width:1050px;margin:auto;padding:50px 20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.card{border:1px solid var(--line);border-radius:14px;padding:22px;background:white}.card h3{margin-top:0;color:#123c60}.section-title{font-size:2rem;line-height:1.2;color:var(--navy);margin:0 0 14px}.muted{color:var(--muted)}.buy{background:var(--light);border:1px solid var(--line);border-radius:16px;padding:28px;margin-top:38px}.steps{padding-left:22px}.notice{font-size:.92rem;color:var(--muted)}footer{background:#0d1e30;color:#d9e5ef;padding:28px 20px;text-align:center}a{color:#1769aa}footer a{color:#9fd2ff}\n@media(max-width:600px){.hero{padding-top:48px;padding-bottom:54px}nav{align-items:flex-start;flex-direction:column}}\n</style>\n</head>\n<body>\n<header><nav><div class=\"brand\">GARAGE<span>READY</span></div><div>Practical tools for smarter car buying</div></nav>\n<section class=\"hero\"><div class=\"eyebrow\">Know what you're buying</div><h1>Shop smarter. Inspect with confidence.</h1><p>A printable used-car inspection workbook that helps you organize what to check, what to ask, and what to write down before you make a decision.</p><div class=\"price\">$9.99 — instant purchase request</div><a class=\"btn primary\" href=\"https://cash.app/$dcampbell49\">Buy with Cash App</a><a class=\"btn\" href=\"#inside\">See what's included</a></section></header>\n<main>\n<section id=\"inside\"><h2 class=\"section-title\">A simple checklist for a more informed decision</h2><p class=\"muted\">Bring the GarageReady kit with you when viewing a vehicle. Work through the sections, record concerns, and use the notes to decide whether to proceed or arrange an independent inspection.</p>\n<div class=\"grid\">\n<div class=\"card\"><h3>Exterior & body</h3><p>Document paint, panels, glass, lights, leaks, rust, and signs of previous damage.</p></div>\n<div class=\"card\"><h3>Tires, brakes & suspension</h3><p>Record tire condition, uneven wear, visible brake concerns, and ride or noise observations.</p></div>\n<div class=\"card\"><h3>Under the hood</h3><p>Organize checks for fluid condition, belts, hoses, battery, warning signs, and visible leaks.</p></div>\n<div class=\"card\"><h3>Interior & safety</h3><p>Check controls, warning lights, seat belts, HVAC, electronics, and basic safety equipment.</p></div>\n<div class=\"card\"><h3>Test-drive worksheet</h3><p>Note starting, steering, braking, shifting, vibration, noises, and dashboard warnings.</p></div>\n<div class=\"card\"><h3>Records & decision</h3><p>Track title/history questions, repair estimates, negotiation notes, and your final decision.</p></div>\n</div></section>\n<section class=\"buy\" id=\"buy\"><h2 class=\"section-title\">Get the GarageReady inspection kit</h2><p><strong>$9.99</strong> · Printable PDF workbook</p><ol class=\"steps\"><li>Tap the Cash App button below.</li><li>Pay <strong>$9.99</strong> to <strong>$dcampbell49</strong>.</li><li>Put <strong>GARAGEREADY</strong> and your email address in the payment note.</li><li>Your PDF will be emailed after the payment is manually verified.</li></ol><a class=\"btn primary\" href=\"https://cash.app/$dcampbell49\">Pay $9.99 with Cash App</a><p class=\"notice\">Delivery is currently handled manually after payment verification. Do not send payment credentials or passwords.</p></section>\n<section style=\"margin-top:38px\"><h2 class=\"section-title\">Important note</h2><p class=\"muted\">GarageReady is an educational checklist and record-keeping aid. It is not a mechanical certification, vehicle warranty, or substitute for a qualified independent pre-purchase inspection. Never work under a vehicle supported only by a jack. If a condition is unsafe or uncertain, stop and have a qualified professional inspect it.</p></section>\n</main>\n<footer><strong>GarageReady</strong><p>Make your next car purchase a more informed one.</p><p><a href=\"https://cash.app/$dcampbell49\">Cash App payment</a></p></footer>\n</body></html>",
+      "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<meta name=\"description\" content=\"GarageReady Used-Car Buyer's Inspection Kit — a practical printable checklist to help you inspect a used vehicle before you buy.\">\n<title>GarageReady | Used-Car Buyer's Inspection Kit</title>\n<style>\n:root{--navy:#10243a;--blue:#1769aa;--light:#f3f7fb;--ink:#172536;--muted:#5b6b7b;--line:#dce5ee}\n*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.6;background:#fff}\nheader{background:linear-gradient(135deg,#10243a,#174e7a);color:white;padding:22px max(6vw,20px)}\nnav{max-width:1050px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:800;font-size:1.35rem;letter-spacing:.4px}.brand span{color:#8ecbff}\n.hero{max-width:1050px;margin:auto;padding:70px 20px 76px;color:white}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-weight:bold;color:#a8d8ff;font-size:.8rem}\nh1{font-size:clamp(2.3rem,6vw,4.4rem);line-height:1.05;margin:14px 0 18px;max-width:760px}.hero p{font-size:1.15rem;max-width:650px;color:#e4edf5}\n.btn{display:inline-block;background:#fff;color:#123c60;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:9px;margin:12px 10px 0 0}.btn.primary{background:#1682d4;color:#fff}.price{font-size:1.45rem;font-weight:800;margin-top:20px}\nmain{max-width:1050px;margin:auto;padding:50px 20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.card{border:1px solid var(--line);border-radius:14px;padding:22px;background:white}.card h3{margin-top:0;color:#123c60}.section-title{font-size:2rem;line-height:1.2;color:var(--navy);margin:0 0 14px}.muted{color:var(--muted)}.buy{background:var(--light);border:1px solid var(--line);border-radius:16px;padding:28px;margin-top:38px}.steps{padding-left:22px}.notice{font-size:.92rem;color:var(--muted)}footer{background:#0d1e30;color:#d9e5ef;padding:28px 20px;text-align:center}a{color:#1769aa}footer a{color:#9fd2ff}\n@media(max-width:600px){.hero{padding-top:48px;padding-bottom:54px}nav{align-items:flex-start;flex-direction:column}}\n</style>\n</head>\n<body>\n<header><nav><div class=\"brand\">GARAGE<span>READY</span></div><div>Practical tools for smarter car buying</div></nav>\n<section class=\"hero\"><div class=\"eyebrow\">Know what you're buying</div><h1>Shop smarter. Inspect with confidence.</h1><p>A printable used-car inspection workbook that helps you organize what to check, what to ask, and what to write down before you make a decision.</p><div class=\"price\">$9.99 — instant purchase request</div><a class=\"btn primary\" href=\"https://cash.app/$dcampbell49\">Buy with Cash App</a><a class=\"btn\" href=\"#inside\">See what's included</a><a class=\"btn\" href=\"garage-ready/public/\">Open free buyer toolkit</a></section></header>\n<main>\n<section id=\"inside\"><h2 class=\"section-title\">A simple checklist for a more informed decision</h2><p class=\"muted\">Bring the GarageReady kit with you when viewing a vehicle. Work through the sections, record concerns, and use the notes to decide whether to proceed or arrange an independent inspection.</p>\n<div class=\"grid\">\n<div class=\"card\"><h3>Exterior & body</h3><p>Document paint, panels, glass, lights, leaks, rust, and signs of previous damage.</p></div>\n<div class=\"card\"><h3>Tires, brakes & suspension</h3><p>Record tire condition, uneven wear, visible brake concerns, and ride or noise observations.</p></div>\n<div class=\"card\"><h3>Under the hood</h3><p>Organize checks for fluid condition, belts, hoses, battery, warning signs, and visible leaks.</p></div>\n<div class=\"card\"><h3>Interior & safety</h3><p>Check controls, warning lights, seat belts, HVAC, electronics, and basic safety equipment.</p></div>\n<div class=\"card\"><h3>Test-drive worksheet</h3><p>Note starting, steering, braking, shifting, vibration, noises, and dashboard warnings.</p></div>\n<div class=\"card\"><h3>Records & decision</h3><p>Track title/history questions, repair estimates, negotiation notes, and your final decision.</p></div>\n</div></section>\n<section class=\"buy\" id=\"buy\"><h2 class=\"section-title\">Get the GarageReady inspection kit</h2><p><strong>$9.99</strong> · Printable PDF workbook</p><ol class=\"steps\"><li>Tap the Cash App button below.</li><li>Pay <strong>$9.99</strong> to <strong>$dcampbell49</strong>.</li><li>Put <strong>GARAGEREADY</strong> and your email address in the payment note.</li><li>Your PDF will be emailed after the payment is manually verified.</li></ol><a class=\"btn primary\" href=\"https://cash.app/$dcampbell49\">Pay $9.99 with Cash App</a><p class=\"notice\">Delivery is currently handled manually after payment verification. Do not send payment credentials or passwords.</p></section>\n<section style=\"margin-top:38px\"><h2 class=\"section-title\">Important note</h2><p class=\"muted\">GarageReady is an educational checklist and record-keeping aid. It is not a mechanical certification, vehicle warranty, or substitute for a qualified independent pre-purchase inspection. Never work under a vehicle supported only by a jack. If a condition is unsafe or uncertain, stop and have a qualified professional inspect it.</p></section>\n</main>\n<footer><strong>GarageReady</strong><p>Make your next car purchase a more informed one.</p><p><a href=\"https://cash.app/$dcampbell49\">Cash App payment</a></p></footer>\n</body></html>",
       "summary": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <meta name=\"description\" content=\"GarageReady Used-Car Buyer's Inspection Kit — a practical printable checkli",
       "tags": [
+        "918-technologies",
         "a8d8ff",
         "captured-code",
         "d9e5ef",
@@ -182,72 +183,68 @@
         "e4edf5",
         "f3f7fb",
         "fff",
-        "garage-ready",
+        "github-pages",
         "inside",
         "project-918-garage-ready",
-        "smart-code",
-        "smart-files",
-        "used-car"
+        "pwa"
       ],
       "status": "UNVERIFIED",
-      "revision": 1,
+      "revision": 2,
       "missing": false,
       "extraction": "text",
       "extraction_note": "UTF-8 full text",
       "created_at": "2026-12-20T10:56:18.396+00:00",
-      "updated_at": "2026-12-20T10:58:12.647+00:00"
+      "updated_at": "2026-12-20T11:19:55.369+00:00"
     },
     {
       "id": "beec5ba7-8bc4-44f8-be09-44da5bb9e818",
       "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
       "path": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade/garage-ready/public/intelligence.mjs",
       "name": "intelligence.mjs",
-      "sha256": "fd49a5ddd8bc23bd684e0e1eec04e2179c992cdcd18ee4a642a080b138fe834f",
-      "size": 2258,
+      "sha256": "2c54fdb1c520e8988a11d8c995a62ca5b7e926ffba4c7ea08bdbfb3999881d7d",
+      "size": 2373,
       "kind": "code",
-      "text": "import {validVin} from './engine.mjs';\nexport const VIN_URL='https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/';\nexport const RECALL_URL='https://api.nhtsa.gov/recalls/recallsByVehicle';\nfunction vehicleParams(input){const make=String(input.make||'').trim(),model=String(input.model||'').trim(),year=String(input.year||'');if(!make||!model||make.length>80||model.length>80||!/^\\d{4}$/.test(year)||+year<1981||+year>2100)throw Error('Enter valid year, make and model.');return {make,model,year}}\nexport function normalizeVin(data){const x=data?.Results?.[0];if(!x?.Make||!x?.Model||!x?.ModelYear)throw Error('No complete VIN decode');return {make:x.Make,model:x.Model,year:x.ModelYear,trim:x.Trim||'',engine:x.EngineModel||'',warning:x.ErrorCode==='0'?'':x.ErrorText||'Verify VIN decode'};}\nexport function normalizeRecalls(data){if(!Array.isArray(data?.results))throw Error('Invalid recall response');return {results:data.results.map(x=>({id:x.NHTSACampaignNumber,component:x.Component,summary:x.Summary,remedy:x.Remedy}))}}\nexport async function lookup(type,input,fetcher=fetch,now=()=>new Date().toISOString()){\nlet direct,proxy,normalize;if(type==='vin'){const vin=String(input.vin||'').trim().toUpperCase();if(!validVin(vin))throw Error('Enter a valid 17-character VIN.');direct=VIN_URL+vin+'?format=json';proxy='/api/vin?'+new URLSearchParams({vin});normalize=normalizeVin;}\nelse if(type==='recalls'){const p=vehicleParams(input);direct=RECALL_URL+'?'+new URLSearchParams({make:p.make,model:p.model,modelYear:p.year});proxy='/api/recalls?'+new URLSearchParams(p);normalize=normalizeRecalls;}else throw Error('Unknown lookup type');\nconst request=async url=>{const r=await fetcher(url,{cache:'no-store',signal:AbortSignal.timeout(12000),credentials:'omit'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()};\ntry{return {...normalize(await request(direct)),source:direct,retrievedAt:now(),transport:'direct'};}catch{}\ntry{const d=await request(proxy);if(type==='vin'&&(!d.make||!d.model||!d.year)||type==='recalls'&&!Array.isArray(d.results))throw Error('Invalid response');return {...d,source:direct,retrievedAt:now(),transport:'proxy'};}catch{throw Error('Live NHTSA lookup unavailable. Verify manually; unknown does not mean clear.');}\n}\n",
+      "text": "import {validVin} from './engine.mjs';\nexport const VIN_URL='https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/';\nexport const RECALL_URL='https://api.nhtsa.gov/recalls/recallsByVehicle';\nfunction vehicleParams(input){const make=String(input.make||'').trim(),model=String(input.model||'').trim(),year=String(input.year||'');if(!make||!model||make.length>80||model.length>80||!/^\\d{4}$/.test(year)||+year<1981||+year>2100)throw Error('Enter valid year, make and model.');return {make,model,year}}\nexport function normalizeVin(data){const x=data?.Results?.[0];if(!x?.Make||!x?.Model||!x?.ModelYear)throw Error('No complete VIN decode');return {make:x.Make,model:x.Model,year:x.ModelYear,trim:x.Trim||'',engine:x.EngineModel||'',warning:x.ErrorCode==='0'?'':x.ErrorText||'Verify VIN decode'};}\nexport function normalizeRecalls(data){if(!Array.isArray(data?.results))throw Error('Invalid recall response');return {results:data.results.map(x=>({id:x.NHTSACampaignNumber,component:x.Component,summary:x.Summary,remedy:x.Remedy}))}}\nexport async function lookup(type,input,fetcher=fetch,now=()=>new Date().toISOString()){\nlet direct,proxy,normalize;if(type==='vin'){const vin=String(input.vin||'').trim().toUpperCase();if(!validVin(vin))throw Error('Enter a valid 17-character VIN.');direct=VIN_URL+vin+'?format=json';proxy='/api/vin?'+new URLSearchParams({vin});normalize=normalizeVin;}\nelse if(type==='recalls'){const p=vehicleParams(input);direct=RECALL_URL+'?'+new URLSearchParams({make:p.make,model:p.model,modelYear:p.year});proxy='/api/recalls?'+new URLSearchParams(p);normalize=normalizeRecalls;}else throw Error('Unknown lookup type');\nconst request=async url=>{const r=await fetcher(url,{cache:'no-store',signal:AbortSignal.timeout(12000),credentials:'omit'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()};\ntry{return {...normalize(await request(direct)),source:direct,retrievedAt:now(),transport:'direct'};}catch{}\ntry{if(typeof location!=='undefined'&&location.hostname.endsWith('.github.io'))throw Error('Static host has no proxy');const d=await request(proxy);if(type==='vin'&&(!d.make||!d.model||!d.year)||type==='recalls'&&!Array.isArray(d.results))throw Error('Invalid response');return {...d,source:direct,retrievedAt:now(),transport:'proxy'};}catch{throw Error('Live NHTSA lookup unavailable. Verify manually; unknown does not mean clear.');}\n}\n",
       "summary": "import {validVin} from './engine.mjs'; export const VIN_URL='https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/'; export const RECALL_URL='https://api.nhtsa.gov/recalls/recallsByVehicle'; function vehicleParams(input){const make=Strin",
       "tags": [
+        "918-technologies",
         "captured-code",
-        "garage-ready",
+        "github-pages",
         "project-918-garage-ready",
-        "smart-code",
-        "smart-files",
-        "used-car"
+        "pwa"
       ],
       "status": "UNVERIFIED",
-      "revision": 1,
+      "revision": 2,
       "missing": false,
       "extraction": "text",
       "extraction_note": "UTF-8 full text",
       "created_at": "2026-12-20T10:58:12.647+00:00",
-      "updated_at": "2026-12-20T10:58:12.647+00:00"
+      "updated_at": "2026-12-20T11:19:55.369+00:00"
     },
     {
       "id": "6bf4632e-11d5-4015-881a-3dc2f7088539",
       "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
       "path": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade/garage-ready/public/manifest.webmanifest",
       "name": "manifest.webmanifest",
-      "sha256": "e29c866b2ad7df58cd70dde7e8204c161fd4ff4e0e8f12dbd734b7820af2edc9",
-      "size": 227,
+      "sha256": "adebca656a3dc3cab765626d84fda76234c9b1cd444f9c880ad6f1c6d47d9473",
+      "size": 242,
       "kind": "binary",
       "text": "",
       "summary": "No text extractor for this format",
       "tags": [
+        "918-technologies",
         "captured-code",
-        "garage-ready",
+        "github-pages",
         "project-918-garage-ready",
-        "smart-code",
-        "smart-files",
-        "used-car"
+        "pwa"
       ],
       "status": "UNVERIFIED",
-      "revision": 1,
+      "revision": 2,
       "missing": false,
       "extraction": "metadata_only",
       "extraction_note": "No text extractor for this format",
       "created_at": "2026-12-20T10:56:18.396+00:00",
-      "updated_at": "2026-12-20T10:58:12.647+00:00"
+      "updated_at": "2026-12-20T11:19:55.369+00:00"
     },
     {
       "id": "de545fc5-549e-4508-b64f-307245fdb929",
@@ -274,6 +271,31 @@
       "extraction_note": "UTF-8 full text",
       "created_at": "2026-12-20T10:56:18.396+00:00",
       "updated_at": "2026-12-20T10:58:12.647+00:00"
+    },
+    {
+      "id": "2160edca-8f04-4b26-8191-fb0fc574182f",
+      "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
+      "path": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade/garage-ready/test/pages.test.mjs",
+      "name": "pages.test.mjs",
+      "sha256": "78927ac466afbaf165f2cf83e45f9cacc7299d0ec773f21bafa5463d2d5a3652",
+      "size": 2374,
+      "kind": "code",
+      "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {readFile} from 'node:fs/promises';\nimport vm from 'node:vm';\nconst root='https://cuzcuz49.github.io/Garageready./garage-ready/public/';\ntest('manifest works under GitHub project subdirectory',async()=>{\n const m=JSON.parse(await readFile('public/manifest.webmanifest','utf8'));\n assert.equal(new URL(m.start_url,root).href,root);\n assert.equal(new URL(m.scope,root).href,root);\n assert.equal(new URL(m.icons[0].src,root).href,root+'icon.svg');\n});\ntest('offline shell caches scoped URLs, handles only own assets and preserves other caches',async()=>{\n const handlers={},added=[],deleted=[],names=[];\n const cache={addAll:async a=>added.push(...a),match:async r=>r.url};\n const context={URL,self:{registration:{scope:root},addEventListener:(n,f)=>handlers[n]=f},caches:{open:async n=>{names.push(n);return cache},keys:async()=>['other-project','garage-ready-shell:'+root+':v1','garage-ready-shell-v2'],delete:async n=>deleted.push(n)},fetch:()=>{throw Error('unexpected network')}};\n vm.runInNewContext(await readFile('public/sw.js','utf8'),context);\n let pending;handlers.install({waitUntil:p=>pending=p});await pending;\n assert.equal(added.length,9);assert.ok(added.every(a=>a.startsWith(root)));\n assert.ok(added.includes(root+'smartfile.mjs'));\n handlers.activate({waitUntil:p=>pending=p});await pending;\n assert.deepEqual(deleted,['garage-ready-shell:'+root+':v1']);\n handlers.fetch({request:{method:'GET',url:root+'app.mjs'},respondWith:p=>pending=p});\n assert.equal(await pending,root+'app.mjs');\n let handled=false;handlers.fetch({request:{method:'GET',url:'https://cuzcuz49.github.io/api/vin'},respondWith:()=>handled=true});assert.equal(handled,false);\n});\ntest('landing page links to buyer toolkit',async()=>assert.match(await readFile('../index.html','utf8'),/href=\"garage-ready\\/public\\/\"/));\ntest('GitHub Pages lookup never calls nonexistent same-origin API',async()=>{\n const {lookup}=await import('../public/intelligence.mjs');\n const calls=[];\n globalThis.location={hostname:'cuzcuz49.github.io'};\n try{await assert.rejects(lookup('vin',{vin:'1M8GDM9AXKP042788'},async url=>{calls.push(url);throw Error('offline')}),/unknown does not mean clear/);\n assert.equal(calls.length,1);assert.match(calls[0],/^https:\\/\\/vpic\\.nhtsa\\.dot\\.gov/);\n }finally{delete globalThis.location}\n});\n",
+      "summary": "import test from 'node:test'; import assert from 'node:assert/strict'; import {readFile} from 'node:fs/promises'; import vm from 'node:vm'; const root='https://cuzcuz49.github.io/Garageready./garage-ready/public/'; test('manifest works unde",
+      "tags": [
+        "918-technologies",
+        "captured-code",
+        "github-pages",
+        "project-918-garage-ready",
+        "pwa"
+      ],
+      "status": "UNVERIFIED",
+      "revision": 1,
+      "missing": false,
+      "extraction": "text",
+      "extraction_note": "UTF-8 full text",
+      "created_at": "2026-12-20T11:19:55.369+00:00",
+      "updated_at": "2026-12-20T11:19:55.369+00:00"
     },
     {
       "id": "e96f27b6-2243-4bed-bcad-590a06643944",
@@ -395,26 +417,25 @@
       "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
       "path": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade/garage-ready/public/sw.js",
       "name": "sw.js",
-      "sha256": "9f0176c73e4c248fb8be04d0008739786a0ab8d0cfbe774638d7bb36493c24a3",
-      "size": 698,
+      "sha256": "32e5fdc8f78367fee91d39a3e1ae95cde4e86bbe17eb16620c97c0fc5f03ba1f",
+      "size": 794,
       "kind": "code",
-      "text": "const cache='garage-ready-shell-v2',assets=['/','/style.css','/app.mjs','/engine.mjs','/smartfile.mjs','/intelligence.mjs','/manifest.webmanifest','/icon.svg'];self.addEventListener('install',e=>e.waitUntil(caches.open(cache).then(c=>c.addAll(assets))));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('garage-ready-shell-')&&k!==cache).map(k=>caches.delete(k))))));self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin||u.pathname.startsWith('/api/'))return;if(assets.includes(u.pathname))e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))});\n",
-      "summary": "const cache='garage-ready-shell-v2',assets=['/','/style.css','/app.mjs','/engine.mjs','/smartfile.mjs','/intelligence.mjs','/manifest.webmanifest','/icon.svg'];self.addEventListener('install',e=>e.waitUntil(caches.open(cache).then(c=>c.addA",
+      "text": "const scope=self.registration.scope;\nconst prefix='garage-ready-shell:'+scope+':';\nconst cache=prefix+'v3';\nconst assets=['./','index.html','style.css','app.mjs','engine.mjs','smartfile.mjs','intelligence.mjs','manifest.webmanifest','icon.svg'].map(x=>new URL(x,scope).href);\nself.addEventListener('install',e=>e.waitUntil(caches.open(cache).then(c=>c.addAll(assets))));\nself.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>(k.startsWith(prefix)&&k!==cache)||(new URL(scope).pathname==='/'&&k==='garage-ready-shell-v2')).map(k=>caches.delete(k))))));\nself.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!assets.includes(e.request.url))return;e.respondWith(caches.open(cache).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)))});\n",
+      "summary": "const scope=self.registration.scope; const prefix='garage-ready-shell:'+scope+':'; const cache=prefix+'v3'; const assets=['./','index.html','style.css','app.mjs','engine.mjs','smartfile.mjs','intelligence.mjs','manifest.webmanifest','icon.s",
       "tags": [
+        "918-technologies",
         "captured-code",
-        "garage-ready",
+        "github-pages",
         "project-918-garage-ready",
-        "smart-code",
-        "smart-files",
-        "used-car"
+        "pwa"
       ],
       "status": "UNVERIFIED",
-      "revision": 2,
+      "revision": 3,
       "missing": false,
       "extraction": "text",
       "extraction_note": "UTF-8 full text",
       "created_at": "2026-12-20T10:56:18.396+00:00",
-      "updated_at": "2026-12-20T10:58:12.647+00:00"
+      "updated_at": "2026-12-20T11:19:55.369+00:00"
     },
     {
       "id": "7e03686e-b413-4aaa-946c-7ed4bbd75e91",
@@ -523,7 +544,7 @@
       "source_revision": 1,
       "target_revision": 2,
       "created_at": "2026-12-20T10:56:18.401+00:00",
-      "updated_at": "2026-12-20T10:58:12.654+00:00",
+      "updated_at": "2026-12-20T11:19:55.376+00:00",
       "stale": false
     }
   ],
@@ -540,7 +561,7 @@
         "text": ""
       },
       "created_at": "2026-12-20T10:56:18.397+00:00",
-      "count": 18
+      "count": 19
     },
     {
       "id": "d9f3a25a-6870-4e9f-98fb-45254bc7501a",
@@ -554,10 +575,15 @@
         "text": ""
       },
       "created_at": "2026-12-20T10:56:18.397+00:00",
-      "count": 18
+      "count": 19
     }
   ],
   "events": [
+    {
+      "at": "2026-12-20T11:19:55.376+00:00",
+      "action": "code_capture",
+      "detail": "{\"files\": 5, \"project_id\": \"918-garage-ready\", \"purpose\": \"GitHub Pages deployment compatibility and homepage navigation\", \"run_id\": \"cd1c10da-aa26-4626-a991-56521a781986\"}"
+    },
     {
       "at": "2026-12-20T10:58:12.654+00:00",
       "action": "code_capture",
@@ -570,8 +596,8 @@
     }
   ],
   "stats": {
-    "files": 18,
-    "active_files": 18,
+    "files": 19,
+    "active_files": 19,
     "missing_files": 0,
     "suggested_links": 1,
     "accepted_links": 0,
@@ -640,7 +666,7 @@
       "project_id": "918-garage-ready",
       "name": "Garage Ready",
       "root": "/workspace/scratch/dc352ca1215e/garage-ready-upgrade",
-      "updated_at": "2026-12-20T10:58:12.647+00:00"
+      "updated_at": "2026-12-20T11:19:55.369+00:00"
     }
   ],
   "file_contexts": [
@@ -724,6 +750,12 @@
     },
     {
       "project_id": "918-garage-ready",
+      "relative_path": "garage-ready/test/pages.test.mjs",
+      "file_id": "2160edca-8f04-4b26-8191-fb0fc574182f",
+      "artifact_ref": {}
+    },
+    {
+      "project_id": "918-garage-ready",
       "relative_path": "garage-ready/test/server.test.mjs",
       "file_id": "3bc1260e-e688-4d60-938b-4de62c8ab558",
       "artifact_ref": {}
@@ -754,6 +786,64 @@
     }
   ],
   "capture_runs": [
+    {
+      "id": "cd1c10da-aa26-4626-a991-56521a781986",
+      "at": "2026-12-20T11:19:55.369+00:00",
+      "project_id": "918-garage-ready",
+      "purpose": "GitHub Pages deployment compatibility and homepage navigation",
+      "validation": {
+        "source_asserted": true,
+        "status": "VERIFIED",
+        "summary": "28/28 Node tests passed; nested-scope manifest and cache, static API behavior and homepage link tested locally; actual Pages deployment not yet verified."
+      },
+      "files": [
+        {
+          "extraction": "text",
+          "file_id": "8f28fff2-0948-48d3-bb91-c102872c4a61",
+          "file_status": "UNVERIFIED",
+          "outcome": "revised",
+          "relative_path": "index.html",
+          "revision": 2,
+          "sha256": "f47da2cb837898b3e79fe492b19d56f16b7b51436ba01be06d38fea046b7336b"
+        },
+        {
+          "extraction": "text",
+          "file_id": "a3997211-e5d9-4570-8410-ad4e59c9bab6",
+          "file_status": "UNVERIFIED",
+          "outcome": "revised",
+          "relative_path": "garage-ready/public/sw.js",
+          "revision": 3,
+          "sha256": "32e5fdc8f78367fee91d39a3e1ae95cde4e86bbe17eb16620c97c0fc5f03ba1f"
+        },
+        {
+          "extraction": "text",
+          "file_id": "beec5ba7-8bc4-44f8-be09-44da5bb9e818",
+          "file_status": "UNVERIFIED",
+          "outcome": "revised",
+          "relative_path": "garage-ready/public/intelligence.mjs",
+          "revision": 2,
+          "sha256": "2c54fdb1c520e8988a11d8c995a62ca5b7e926ffba4c7ea08bdbfb3999881d7d"
+        },
+        {
+          "extraction": "metadata_only",
+          "file_id": "6bf4632e-11d5-4015-881a-3dc2f7088539",
+          "file_status": "UNVERIFIED",
+          "outcome": "revised",
+          "relative_path": "garage-ready/public/manifest.webmanifest",
+          "revision": 2,
+          "sha256": "adebca656a3dc3cab765626d84fda76234c9b1cd444f9c880ad6f1c6d47d9473"
+        },
+        {
+          "extraction": "text",
+          "file_id": "2160edca-8f04-4b26-8191-fb0fc574182f",
+          "file_status": "UNVERIFIED",
+          "outcome": "added",
+          "relative_path": "garage-ready/test/pages.test.mjs",
+          "revision": 1,
+          "sha256": "78927ac466afbaf165f2cf83e45f9cacc7299d0ec773f21bafa5463d2d5a3652"
+        }
+      ]
+    },
     {
       "id": "6deae116-84e0-4bd0-8aef-13fce074be47",
       "at": "2026-12-20T10:58:12.647+00:00",
