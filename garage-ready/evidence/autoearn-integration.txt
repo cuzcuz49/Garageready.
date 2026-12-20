@@ -1,0 +1,7 @@
+PASS: demo catalog, fixed price, unknown SKU rejection, unpaid blocked, simulated paid, ZIP delivery, tampered file blocked, affiliate fail-closed.
+PASS: live payment startup blocked without merchant credentials. No real payment.
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+OK

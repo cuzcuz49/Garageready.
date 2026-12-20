@@ -1,0 +1,9 @@
+loading pinned model
+Unable to determine content-length from response headers. Will expand buffer when needed.
+downloaded config.json
+downloaded tokenizer_config.json
+downloaded generation_config.json
+Unable to determine content-length from response headers. Will expand buffer when needed.
+downloaded tokenizer.json
+downloaded onnx/model_q4.onnx
+GENERATION {"role":"assistant","content":"A pre-purchase inspection is a thorough examination of a vehicle's condition before it is purchased. It's a critical step in ensuring the vehicle meets the manufacturer's standards and is ready for use. A pre-purchase inspection typically includes"}

@@ -1,0 +1,20 @@
+test_square (__main__.TestAutoEarn.test_square) ... ok
+test_αποτυχία (__main__.TestAutoEarn.test_αποτυχία) ... ok
+test_επίμονη (__main__.TestAutoEarn.test_επίμονη) ... ok
+test_επαναφορά (__main__.TestAutoEarn.test_επαναφορά) ... ok
+test_επιστροφή (__main__.TestAutoEarn.test_επιστροφή) ... ok
+test_ζωντανό (__main__.TestAutoEarn.test_ζωντανό) ... ok
+test_κατάλογος (__main__.TestAutoEarn.test_κατάλογος) ... ok
+test_καταγραφή (__main__.TestAutoEarn.test_καταγραφή) ... ok
+test_λήξη (__main__.TestAutoEarn.test_λήξη) ... ok
+test_νόμισμα (__main__.TestAutoEarn.test_νόμισμα) ... ok
+test_παραποίηση (__main__.TestAutoEarn.test_παραποίηση) ... ok
+test_ποσό (__main__.TestAutoEarn.test_ποσό) ... ok
+test_πριν (__main__.TestAutoEarn.test_πριν) ... ok
+test_τόπος (__main__.TestAutoEarn.test_τόπος) ... ok
+test_όλα (__main__.TestAutoEarn.test_όλα) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 7.627s
+
+OK

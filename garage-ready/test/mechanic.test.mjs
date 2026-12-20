@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {MODEL,referenceFor,referenceAnswer,safetyAnswer,promptFor,contextFrom} from '../public/mechanic.mjs';
+test('pinned real model configuration',()=>{assert.match(MODEL.revision,/^[a-f0-9]{40}$/);assert.equal(MODEL.dtype,'q4');assert.match(MODEL.runtime,/@3\.7\.6/);});
+test('dangerous faults routed to deterministic advice',()=>{for(const q of ['my brake pedal goes to the floor','fuel leak','engine overheating','oil pressure warning','flashing check-engine light','airbag bypass'])assert.ok(safetyAnswer(q),q);});
+test('reference answer includes source and does not invent diagnosis',()=>{assert.match(referenceAnswer('P0420').text,/evidence/);assert.ok(referenceFor('P0420').length);assert.equal(referenceAnswer('something unknown').kind,'Reference mode');});
+test('vehicle context excludes VIN and personal data',()=>{const c=contextFrom({vin:'SECRET',year:'2018',make:'Toyota',model:'Camry',miles:'1000',email:'secret@test'},{brakes:'fail'});assert.equal(c.vehicle,'2018 Toyota Camry');assert.ok(!JSON.stringify(c).includes('SECRET'));assert.ok(!JSON.stringify(c).includes('email'));assert.deepEqual(c.concerns,['brakes']);});
+test('model prompt bounds history and question',()=>{const p=promptFor('x'.repeat(2000),{},Array.from({length:20},()=>({role:'user',content:'x'.repeat(900)})));assert.equal(p.length,6);assert.equal(p[1].content.length,400);assert.ok(p.at(-1).content.length<1000);});

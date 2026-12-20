@@ -1,0 +1,46 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> 918-garage-ready@0.3.0 test
+> node build.mjs && node --test
+
+✔ VIN format and check digit (1.416825ms)
+✔ unknown never passes (0.923692ms)
+✔ critical concern hold (0.276256ms)
+✔ complete all pass (0.224368ms)
+✔ recall and diagnostic holds (0.300143ms)
+✔ weighted risk arithmetic (0.148134ms)
+✔ repair ranges (0.502608ms)
+✔ offer bounded and missing data (0.220182ms)
+✔ code normalization (0.349397ms)
+✔ money validation (0.225159ms)
+✔ pinned real model configuration (1.165786ms)
+✔ dangerous faults routed to deterministic advice (0.904613ms)
+✔ reference answer includes source and does not invent diagnosis (1.33417ms)
+✔ vehicle context excludes VIN and personal data (0.996571ms)
+✔ model prompt bounds history and question (0.498311ms)
+✔ manifest works under GitHub project subdirectory (6.128967ms)
+✔ offline shell caches scoped URLs, handles only own assets and preserves other caches (5.104523ms)
+✔ landing page links to buyer toolkit (1.483235ms)
+✔ GitHub Pages lookup never calls nonexistent same-origin API (3.036406ms)
+✔ static assets and methods (50.216169ms)
+✔ VIN fixture mapped and URL restricted (15.602134ms)
+✔ recall fixture and empty response (8.420881ms)
+✔ upstream error fails closed (3.130448ms)
+✔ smart file round trip stable id and revision (10.662989ms)
+✔ tampering detected (3.878535ms)
+✔ canonical object order (0.60985ms)
+✔ invalid data rejected (1.044854ms)
+✔ direct VIN and recall mapped (4.835388ms)
+✔ proxy fallback and unknown failure (0.783731ms)
+✔ invalid VIN prevents network access (0.204608ms)
+✔ static route and validation (4.256024ms)
+✔ upstream VIN and recall mapping (2.05704ms)
+✔ upstream failure remains unknown (0.303657ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 317.105548

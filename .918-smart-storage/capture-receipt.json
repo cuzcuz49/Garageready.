@@ -1,16 +1,52 @@
 {
   "schema_version": "918.smart-code-capture.v0.1",
-  "run_id": "cd1c10da-aa26-4626-a991-56521a781986",
-  "at": "2026-12-20T11:19:55.369+00:00",
+  "run_id": "8331811f-96e7-4fb6-b207-a2df260853ca",
+  "at": "2026-12-20T12:57:39.006+00:00",
   "capture_status": "VERIFIED",
   "project_id": "918-garage-ready",
-  "captured_count": 5,
+  "captured_count": 18,
   "files": [
     {
-      "relative_path": "index.html",
-      "file_id": "8f28fff2-0948-48d3-bb91-c102872c4a61",
+      "relative_path": "garage-ready/build.mjs",
+      "file_id": "3b0e23f2-3c5e-467f-a6a4-a8a7cd9813e0",
       "revision": 2,
-      "sha256": "f47da2cb837898b3e79fe492b19d56f16b7b51436ba01be06d38fea046b7336b",
+      "sha256": "8aa5d4d57d1a0f239d06015d2f48f4e4f24d7b48fe4b0c3410e69c422a55285c",
+      "outcome": "revised",
+      "extraction": "text",
+      "file_status": "UNVERIFIED"
+    },
+    {
+      "relative_path": "garage-ready/package.json",
+      "file_id": "de545fc5-549e-4508-b64f-307245fdb929",
+      "revision": 3,
+      "sha256": "fb001dbb66183008001ec59b75bc09ae3542fa6be9492f56dc58948da4c6dca4",
+      "outcome": "revised",
+      "extraction": "text",
+      "file_status": "UNVERIFIED"
+    },
+    {
+      "relative_path": "garage-ready/public/app.mjs",
+      "file_id": "5a4a814f-9571-4ad2-afcc-0d03ae136e82",
+      "revision": 3,
+      "sha256": "ba8004c132a0badec6629416365b467cec9735ae3c167dac85e32295627560ee",
+      "outcome": "revised",
+      "extraction": "text",
+      "file_status": "UNVERIFIED"
+    },
+    {
+      "relative_path": "garage-ready/public/index.html",
+      "file_id": "fab5cde6-051a-4455-96cb-c4b50d3c7374",
+      "revision": 3,
+      "sha256": "32a1a7b4017a0e1bac924f24857279c1233b08283626c0004b50ce9cc712c049",
+      "outcome": "revised",
+      "extraction": "text",
+      "file_status": "UNVERIFIED"
+    },
+    {
+      "relative_path": "garage-ready/public/style.css",
+      "file_id": "c3eef97c-62fd-401b-aa69-cdd7e3dad572",
+      "revision": 3,
+      "sha256": "8c58376c472711a57dea227c72f284d7de7b7546e4053c1a404c23343e2295f7",
       "outcome": "revised",
       "extraction": "text",
       "file_status": "UNVERIFIED"
@@ -18,56 +54,131 @@
     {
       "relative_path": "garage-ready/public/sw.js",
       "file_id": "a3997211-e5d9-4570-8410-ad4e59c9bab6",
+      "revision": 4,
+      "sha256": "9562f0c8e1f86f66a584edb74462f28a054e22d4eee602fcf0313c965ef18b4d",
+      "outcome": "revised",
+      "extraction": "text",
+      "file_status": "UNVERIFIED"
+    },
+    {
+      "relative_path": "garage-ready/server.mjs",
+      "file_id": "e96f27b6-2243-4bed-bcad-590a06643944",
       "revision": 3,
-      "sha256": "32e5fdc8f78367fee91d39a3e1ae95cde4e86bbe17eb16620c97c0fc5f03ba1f",
+      "sha256": "37cab5507b947f5668229a1fea3959bb4340a39d82127fd9e5769b054d76de31",
       "outcome": "revised",
       "extraction": "text",
-      "file_status": "UNVERIFIED"
-    },
-    {
-      "relative_path": "garage-ready/public/intelligence.mjs",
-      "file_id": "beec5ba7-8bc4-44f8-be09-44da5bb9e818",
-      "revision": 2,
-      "sha256": "2c54fdb1c520e8988a11d8c995a62ca5b7e926ffba4c7ea08bdbfb3999881d7d",
-      "outcome": "revised",
-      "extraction": "text",
-      "file_status": "UNVERIFIED"
-    },
-    {
-      "relative_path": "garage-ready/public/manifest.webmanifest",
-      "file_id": "6bf4632e-11d5-4015-881a-3dc2f7088539",
-      "revision": 2,
-      "sha256": "adebca656a3dc3cab765626d84fda76234c9b1cd444f9c880ad6f1c6d47d9473",
-      "outcome": "revised",
-      "extraction": "metadata_only",
       "file_status": "UNVERIFIED"
     },
     {
       "relative_path": "garage-ready/test/pages.test.mjs",
       "file_id": "2160edca-8f04-4b26-8191-fb0fc574182f",
+      "revision": 2,
+      "sha256": "27b8950eb64cf994393d1ccf947f4e69b09aaa4d4e1e5571593ff68536ea1eea",
+      "outcome": "revised",
+      "extraction": "text",
+      "file_status": "UNVERIFIED"
+    },
+    {
+      "relative_path": "index.html",
+      "file_id": "8f28fff2-0948-48d3-bb91-c102872c4a61",
+      "revision": 3,
+      "sha256": "b8cbf675f9a7708f7d55586eeab72eb23212247a5d9eec21f6a365c48cc37ac4",
+      "outcome": "revised",
+      "extraction": "text",
+      "file_status": "UNVERIFIED"
+    },
+    {
+      "relative_path": "garage-ready/autoearn/affiliate.py",
+      "file_id": "fe971478-aa86-4445-a9a0-e5c98e930c78",
       "revision": 1,
-      "sha256": "78927ac466afbaf165f2cf83e45f9cacc7299d0ec773f21bafa5463d2d5a3652",
+      "sha256": "92133d1874d5937a5cac5c9302da29ce022bfc5af80f1d7d3afab89ae9c378e7",
+      "outcome": "added",
+      "extraction": "text",
+      "file_status": "UNVERIFIED"
+    },
+    {
+      "relative_path": "garage-ready/autoearn/install_profile.py",
+      "file_id": "8eeb1b60-06f5-4f75-8ff2-49a5d95555d7",
+      "revision": 1,
+      "sha256": "ba4e5b230506484f62c2a5aa8e469aee75b8898f7ad29e74dd7a31202fd0a64a",
+      "outcome": "added",
+      "extraction": "text",
+      "file_status": "UNVERIFIED"
+    },
+    {
+      "relative_path": "garage-ready/autoearn/test_affiliate.py",
+      "file_id": "63edb4f8-a6e2-42b7-8de2-dc2f5c25bb70",
+      "revision": 1,
+      "sha256": "eb19b63603c770f87e0b1ed7ec71e9614eed1e8a5fa52de686cf6ec26aef8390",
+      "outcome": "added",
+      "extraction": "text",
+      "file_status": "UNVERIFIED"
+    },
+    {
+      "relative_path": "garage-ready/autoearn/test_integration.py",
+      "file_id": "3bef63ac-1cac-49b1-9dc5-b2e87926bc9a",
+      "revision": 1,
+      "sha256": "6df64d2d049fa0f2e354087188244d4a921e95852705a1f3939ab681a129f378",
+      "outcome": "added",
+      "extraction": "text",
+      "file_status": "UNVERIFIED"
+    },
+    {
+      "relative_path": "garage-ready/autoearn/verify_provider.py",
+      "file_id": "dcbb066f-e2b7-4490-b5b4-31f6d4ae65e2",
+      "revision": 1,
+      "sha256": "f56fbbe436e5f9475df1f76f098b4c3a102758f05225e685ba6fc87af3f7104b",
+      "outcome": "added",
+      "extraction": "text",
+      "file_status": "UNVERIFIED"
+    },
+    {
+      "relative_path": "garage-ready/public/mechanic-ui.mjs",
+      "file_id": "eaf21282-0ab0-4220-b142-21c0641cf768",
+      "revision": 1,
+      "sha256": "3ee600a7011f9bedc8d381e6509385ac49bdc6fe13a2e33e2841777f2b57fa37",
+      "outcome": "added",
+      "extraction": "text",
+      "file_status": "UNVERIFIED"
+    },
+    {
+      "relative_path": "garage-ready/public/mechanic-worker.mjs",
+      "file_id": "b09e27bb-ca83-4291-8c68-693b8ffaf414",
+      "revision": 1,
+      "sha256": "5cfd3e16a9f470b5e61381a6e839eb760a0f09c2ce60af237939b494b1cdddc7",
+      "outcome": "added",
+      "extraction": "text",
+      "file_status": "UNVERIFIED"
+    },
+    {
+      "relative_path": "garage-ready/public/mechanic.mjs",
+      "file_id": "a3877c20-0225-4386-8346-49ad392a6b05",
+      "revision": 1,
+      "sha256": "9fa0eca90c14990902ebab0139a82383857b54adbb00542c9a898b3ba1ee823c",
+      "outcome": "added",
+      "extraction": "text",
+      "file_status": "UNVERIFIED"
+    },
+    {
+      "relative_path": "garage-ready/test/mechanic.test.mjs",
+      "file_id": "ae395ae0-c6b5-44df-9ce7-7db6a0a97ab1",
+      "revision": 1,
+      "sha256": "c584234891b6fc48f17d37076b91c61b830f858215509be531dec7f47cf31331",
       "outcome": "added",
       "extraction": "text",
       "file_status": "UNVERIFIED"
     }
   ],
-  "warnings": [
-    {
-      "path": "garage-ready/public/manifest.webmanifest",
-      "reason": "No text extractor for this format",
-      "recorded": "metadata and hash only"
-    }
-  ],
+  "warnings": [],
   "links": {
-    "added": 0,
+    "added": 3,
     "refreshed_suggestions": 1,
     "suppressed_high_frequency_tags": []
   },
   "source_files_modified": false,
   "code_validation": {
     "status": "VERIFIED",
-    "summary": "28/28 Node tests passed; nested-scope manifest and cache, static API behavior and homepage link tested locally; actual Pages deployment not yet verified.",
+    "summary": "33/33 Node tests; model generated 3 context-aware responses on Node CPU; 15/15 mock Square security checks and HTTP simulated checkout/delivery and affiliate tests. Live merchant and browser model not yet verified.",
     "source_asserted": true
   },
   "scope": "Capture verified; supplied code-validation assertions were not rerun by this helper",

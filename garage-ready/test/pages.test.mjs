@@ -15,7 +15,7 @@ test('offline shell caches scoped URLs, handles only own assets and preserves ot
  const context={URL,self:{registration:{scope:root},addEventListener:(n,f)=>handlers[n]=f},caches:{open:async n=>{names.push(n);return cache},keys:async()=>['other-project','garage-ready-shell:'+root+':v1','garage-ready-shell-v2'],delete:async n=>deleted.push(n)},fetch:()=>{throw Error('unexpected network')}};
  vm.runInNewContext(await readFile('public/sw.js','utf8'),context);
  let pending;handlers.install({waitUntil:p=>pending=p});await pending;
- assert.equal(added.length,9);assert.ok(added.every(a=>a.startsWith(root)));
+ assert.equal(added.length,12);assert.ok(added.every(a=>a.startsWith(root)));
  assert.ok(added.includes(root+'smartfile.mjs'));
  handlers.activate({waitUntil:p=>pending=p});await pending;
  assert.deepEqual(deleted,['garage-ready-shell:'+root+':v1']);
